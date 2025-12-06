@@ -1,0 +1,785 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+  <!--
+      ==========================
+      GOODLOC'CLEAN — PAGE D'ACCUEIL
+      Objectifs :
+      - Sémantique HTML5 stricte
+      - Accessibilité (ARIA, labels, contrastes gérés par CSS)
+      - SEO (métas, Open Graph, JSON-LD)
+      - Performance (lazy-loading, preconnect, defer)
+      - Responsivité Bootstrap 5 (grille, utilitaires, composants)
+      - Commentaires exhaustifs pour la maintenabilité
+      ==========================
+    -->
+
+  <!-- Encodage + responsive viewport -->
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <!-- SEO de base -->
+  <title>GoodLoc’Clean — Société de nettoyage haut de gamme</title>
+  <meta name="description"
+    content="GoodLoc’Clean offre des services de nettoyage premium pour particuliers, bureaux et commerces. Produits certifiés, équipements de pointe et service personnalisé." />
+  <meta name="robots" content="index,follow" />
+  <meta name="author" content="GoodLoc’Clean" />
+
+  <!-- Canonical pour éviter le contenu dupliqué -->
+  <link rel="canonical" href="https://www.goodloc-clean.example/index.html" />
+
+  <!-- Open Graph / Réseaux sociaux -->
+  <meta property="og:title" content="GoodLoc’Clean — Nettoyage premium" />
+  <meta property="og:description" content="Services de nettoyage haut de gamme pour maisons, bureaux et commerces." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://www.goodloc-clean.example/" />
+  <meta property="og:image" content="public/assets/images/og-cover.webp" />
+
+  <!-- Couleur du thème (barres d’adresse mobile) -->
+  <meta name="theme-color" content="#0c0c0c" />
+
+  <!-- Pré-connexion aux CDN pour accélérer la 1ère requête -->
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
+  <link rel="dns-prefetch" href="https://cdn.jsdelivr.net" />
+
+  <!-- Pré-chargement de la vidéo de hero (optimise le LCP vidéo locale) -->
+  <link rel="preload" as="video" href="public/assets/videos/house.mp4" type="video/mp4" />
+
+  <!-- Bootstrap 5.3 (CSS uniquement, JS en pied de page) -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" />
+
+  <!-- Bootstrap Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet" />
+
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+
+  <!-- Feuille de style personnalisée (gère les couleurs, contrastes, animations) -->
+  <!-- Conseillé : définir les variables CSS (noir/or), tailles, focus visible, etc. -->
+  <link rel="stylesheet" href="public/css/style.css" />
+
+  <!-- Favicon / PWA (optionnel) -->
+  <link rel="icon" href="public/assets/images/favicon.webp" />
+  <link rel="apple-touch-icon" href="public/assets/images/apple-touch-icon.png" />
+
+  <!-- Données structurées JSON-LD (Organisation + Services) -->
+  <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Organization",
+        "name": "GoodLoc’Clean",
+        "url": "https://www.goodloc-clean.example/",
+        "logo": "https://www.goodloc-clean.example/public/assets/images/logo.webp",
+        "sameAs": [
+          "https://www.instagram.com/goodlocclean",
+          "https://www.facebook.com/goodlocclean"
+        ],
+        "contactPoint": {
+          "@type": "ContactPoint",
+          "contactType": "Service client",
+          "telephone": "+33-6-00-00-00-00",
+          "areaServed": "FR",
+          "availableLanguage": ["fr", "en"]
+        }
+      }
+    </script>
+</head>
+
+<body>
+  <!-- ======================== -->
+  <!-- ========= NAVBAR ======= -->
+  <!-- ======================== -->
+  <header role="banner">
+    <nav
+      class="navbar navbar-expand-lg navbar-dark bg-black border-bottom border-1 border-warning-subtle fixed-top w-100"
+      aria-label="Navigation principale">
+      <div class="container-fluid">
+        <!-- Logo : ajouter width/height pour réserver l’espace et réduire le CLS -->
+        <a class="navbar-brand d-flex align-items-center gap-2" href="#hero">
+          <img src="public/assets/images/logo.webp" width="150" height="150" class="logo-navbar" alt="GoodLoc’Clean"
+            loading="eager" fetchpriority="high" decoding="async" />
+        </a>
+
+        <!-- Bouton burger -->
+        <button class="navbar-toggler custom-toggler" type="button" data-bs-toggle="collapse"
+          data-bs-target="#nav-principal" aria-controls="nav-principal" aria-expanded="false"
+          aria-label="Ouvrir le menu">
+          <span class="toggler-line top"></span>
+          <span class="toggler-line middle"></span>
+          <span class="toggler-line bottom"></span>
+        </button>
+
+        <!-- Liens -->
+        <div id="nav-principal" class="collapse navbar-collapse">
+          <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-2">
+            <li class="nav-item">
+              <a class="nav-link active" href="#hero" aria-current="page">Accueil</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="#presentation">Présentation</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="#services">Services</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="#footer-glclean">Contact</a>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <!--
+      ============================
+      CONTENU PRINCIPAL
+      - <main> unique
+      - sections balisées avec <section> et titres <h1>/<h2>
+      ============================
+    -->
+  <main id="contenu" role="main">
+    <!-- ============================
+           HERO
+           - Vidéo décorative en arrière-plan
+           - Texte centré
+           - Boutons d’action
+           ============================ -->
+    <section id="hero" class="position-relative min-vh-100 d-grid">
+      <!-- Vidéo décorative : aria-hidden + title vide, poster pour LCP si nécessaire -->
+      <video class="position-absolute top-0 start-0 w-100 h-100 object-fit-cover" autoplay loop muted playsinline
+        aria-hidden="true" tabindex="-1">
+        <source src="public/assets/videos/video-header.mp4" type="video/mp4" />
+        <!-- Piste sous-titres (si vidéo non purement décorative) -->
+        <!-- <track kind="captions" src="../assets/captions/house.vtt" srclang="fr" label="Français" default /> -->
+      </video>
+
+      <!-- Contenu hero -->
+      <div
+        class="container position-relative z-1 d-flex flex-column justify-content-center align-items-center text-center py-5">
+        <div class="hero-content">
+          <h1 class="display-4 fw-extrabold text-shadow-lg">GoodLoc’Clean</h1>
+          <p class="lead mb-4 text-shadow-lg">
+            Le premier clic vers un intérieur réellement plus propre.
+          </p>
+        </div>
+
+        <div class="d-flex gap-2 flex-wrap justify-content-center">
+        </div>
+      </div>
+    </section>
+    <!-- ================= FIN HERO ================= -->
+
+    <!-- ============================
+           PRÉSENTATION
+           ============================ -->
+    <section id="presentation" class="py-lg-6">
+      <div class="container">
+        <h1 class="text-shadow-lg">À propos de nous</h1>
+        <div class="row align-items-center">
+
+          <!-- Colonne texte -->
+          <div class="col-lg-6 mt-5 text">
+
+            <header class="title-header">
+
+              <h2 class="h1 text-uppercase text-shadow-lg text-justify" id="titre-presentation">
+                GL’Clean
+              </h2>
+              <p class="p-presentation text-uppercase text-shadow-lg">
+                l’excellence du nettoyage
+              </p>
+            </header>
+
+            <p class="lead text-shadow-lg">
+              Après plusieurs années d'expériences sur différents postes dans
+              plusieurs sociétés de nettoyages de taille industrielle, nous
+              avons décidé de créer
+              <strong class="text-shadow-lg">GoodLoc'clean</strong>.<br />
+              <h3 class="h1 text-shadow-lg text-justify">
+                Qui sommes-nous ?</h3>
+              </h3>
+              Une entreprise de nettoyage qui va se démarquée par sa proximité
+              avec ses clients, des solutions de nettoyage adaptées à vos
+              intérieurs que ce soit une villa , un appartement, un local
+              commercial ou encore <br />
+              un véhicule (privé / utilitaire) et bien d'autres prestations..!
+              <br />
+              <strong class="text-shadow-lg">
+                GL'C est en mesure de satisfaire vos besoin.</strong>
+            </p>
+
+            <ul class="list-unstyled mt-4 text-shadow-lg" aria-labelledby="titre-presentation">
+              <!-- Icône décorative : aria-hidden pour éviter la redondance -->
+              <li class="d-flex align-items-center mb-2">
+                <img src="public/assets/icones/bulle.webp" width="10" height="10" class="me-2" alt="" aria-hidden="true"
+                  loading="lazy" decoding="async" />
+                Produits premium certifiés
+              </li>
+              <li class="d-flex align-items-center mb-2">
+                <img src="public/assets/icones/bulle.webp" width="10" height="10" class="me-2" alt="" aria-hidden="true"
+                  loading="lazy" decoding="async" />
+                Équipements de dernière génération
+              </li>
+              <li class="d-flex align-items-center mb-2">
+                <img src="public/assets/icones/bulle.webp" width="10" height="10" class="me-2" alt="" aria-hidden="true"
+                  loading="lazy" decoding="async" />
+                Service exclusif et personnalisé
+              </li>
+              <li class="d-flex align-items-center mb-2">
+                <img src="public/assets/icones/bulle.webp" width="10" height="10" class="me-2" alt="" aria-hidden="true"
+                  loading="lazy" decoding="async" />
+                Réactif et méthodique
+              </li>
+            </ul>
+          </div>
+
+          <!-- Colonne image (illustration avec carrousel) -->
+          <div class="col-lg-6 mt-5">
+            <figure class="m-0">
+              <!-- Carrousel Bootstrap -->
+              <div id="carouselGoodloc" class="carousel slide shadow rounded-3" data-bs-ride="carousel"
+                data-bs-interval="4000">
+                <div class="carousel-inner rounded-3">
+                  <!-- Image 1 -->
+                  <div class="carousel-item active">
+                    <img src="public/assets/images/entretien-sol-maison.jpg" class="d-block w-100 rounded-3"
+                      alt="Technicien GoodLoc’Clean en action" width="1024" height="682" loading="lazy"
+                      decoding="async" />
+                  </div>
+
+                  <!-- Image 2 -->
+                  <div class="carousel-item">
+                    <img src="public/assets/images/techniques-nettoyage.jpg" class="d-block w-100 rounded-3"
+                      alt="Équipe GoodLoc’Clean sur site professionnel" width="1024" height="682" loading="lazy"
+                      decoding="async" />
+                  </div>
+
+                  <!-- Image 3 -->
+                  <div class="carousel-item">
+                    <img src="public/assets/images/guide-nettoyage-bureaux.jpg" class="d-block w-100 rounded-3"
+                      alt="Résultat d’un nettoyage haut de gamme" width="1024" height="682" loading="lazy"
+                      decoding="async" />
+                  </div>
+                </div>
+
+                <!-- Contrôles -->
+                <button class="carousel-control-prev" type="button" data-bs-target="#carouselGoodloc"
+                  data-bs-slide="prev">
+                  <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+                  <span class="visually-hidden">Précédent</span>
+                </button>
+                <button class="carousel-control-next" type="button" data-bs-target="#carouselGoodloc"
+                  data-bs-slide="next">
+                  <span class="carousel-control-next-icon" aria-hidden="true"></span>
+                  <span class="visually-hidden">Suivant</span>
+                </button>
+
+                <!-- Indicateurs -->
+                <div class="carousel-indicators">
+                  <button type="button" data-bs-target="#carouselGoodloc" data-bs-slide-to="0" class="active"
+                    aria-label="Image 1"></button>
+                  <button type="button" data-bs-target="#carouselGoodloc" data-bs-slide-to="1"
+                    aria-label="Image 2"></button>
+                  <button type="button" data-bs-target="#carouselGoodloc" data-bs-slide-to="2"
+                    aria-label="Image 3"></button>
+                </div>
+              </div>
+            </figure>
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- ============================
+          FIN PRÉSENTATION
+           ============================ -->
+
+    <!-- ============================================================================
+     SECTION SERVICES — VERSION 100% DYNAMIQUE + ADMIN COMPATIBLE
+     ============================================================================
+     NOTE :
+     - Toutes les cartes sont désormais générées via JavaScript.
+     - L’admin peut masquer/afficher une prestation → mise à jour json → affichage ici.
+     - Le slider garde son fonctionnement mobile/desktop + drag premium.
+============================================================================ -->
+
+    <section id="services" class="services">
+      <div class="container">
+
+        <!-- ===== HEADER ===== -->
+        <header class="text-center mb-4">
+          <h2 class="mb-3 mt-3">Nos Prestations</h2>
+          <!-- <p class="text-muted mb-3">
+            Nous offrons des prestations complètes, réalisées avec rigueur<br>
+            pour garantir un résultat impeccable et <span>sans une trace.</span>
+          </p> -->
+        </header>
+
+        <!-- ============================================================================
+         CONTENEUR DU SLIDER (VIDE — rempli via JS)
+         ============================================================================
+         Le JS va injecter automatiquement toutes les cartes visibles.
+    ============================================================================ -->
+        <div id="services-group" class="d-flex flex-column gap-4">
+          <div id="services-slider" class="services-slider d-flex flex-nowrap gap-4">
+            <!-- Cartes injectées automatiquement ici par script.js -->
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+
+    <!-- ========================================================================= -->
+    <!-- ======================= SECTION AVIS CLIENTS ============================ -->
+    <!-- ================= Carrousel horizontal fluide (loop infini JS) ========= -->
+    <!-- ========================================================================= -->
+
+    <section id="avis-clients" class="avis-section">
+      <div class="container-fluid px-0">
+
+        <div class="text-center mb-4">
+          <h3 class="avis-title text-uppercase">Ce que disent nos clients</h3>
+          <p class="avis-subtitle">Une qualité reconnue et appréciée. Votre satisfaction est notre priorité.</p>
+        </div>
+
+        <!-- MARQUEE CSS — aucun JS nécessaire -->
+        <div class="avis-marquee">
+          <div class="avis-track" id="avis-valides"></div>
+
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- BOUTON OUVERTURE FORMULAIRE AVIS (masqué au départ)       -->
+    <!-- ========================================================= -->
+    <div class="text-center my-5">
+      <button id="btn-open-avis" class="btn btn-warning px-5 py-3 fw-semibold">
+        Laisser un avis
+      </button>
+    </div>
+
+    <!-- ========================================================= -->
+    <!-- WRAPPER FORMULAIRE (caché au chargement)                 -->
+    <!-- ========================================================= -->
+    <div id="avis-wrapper" class="avis-hidden">
+      <!-- ton formulaire original ci-dessous, non modifié -->
+      <section id="laisser-avis" class="mt-5">
+        <div class="container py-5">
+          <h3 class="text-center mb-4">Laisser un avis</h3>
+
+          <div class="form-avis-wrapper p-4">
+            <form id="avis-form">
+              <input type="hidden" id="avis-rating" value="0" />
+
+              <div class="mb-3">
+                <label class="form-label">Votre nom *</label>
+                <input type="text" required id="avis-nom" class="form-control" placeholder="ex: Dupont" />
+              </div>
+
+              <div class="mb-3">
+                <label class="form-label">Votre avis *</label>
+                <div class="rating mb-3">
+                  <i class="fa-solid fa-star star" data-value="1"></i>
+                  <i class="fa-solid fa-star star" data-value="2"></i>
+                  <i class="fa-solid fa-star star" data-value="3"></i>
+                  <i class="fa-solid fa-star star" data-value="4"></i>
+                  <i class="fa-solid fa-star star" data-value="5"></i>
+                </div>
+                <textarea id="avis-message" required class="form-control" rows="4"
+                  placeholder="votre message"></textarea>
+              </div>
+
+              <button type="submit" class="btn btn-warning w-100 mt-3">
+                Envoyer mon avis
+              </button>
+            </form>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- ========================================================= -->
+    <!-- NOTIFICATION MODERNE (hidden par défaut)                  -->
+    <!-- ========================================================= -->
+    <div id="notif-avis" class="notif-hidden">
+      ✅ Votre avis a bien été envoyé !
+    </div>
+
+
+
+  </main>
+
+  <!-- ===================== SECTION CONTACT ===================== -->
+  <section id="contact" class="py-5">
+    <div class="container">
+
+      <div class="text-center mb-4">
+        <img src="public/assets/images/nettoyage3.webp" alt="Nettoyage professionnel" class="img-fluid"
+          style="max-height:250px;">
+      </div>
+
+      <div class="row justify-content-center align-items-stretch">
+
+        <!-- ===================== COLONNE GAUCHE ===================== -->
+        <div class="col-lg-6 mb-4">
+
+          <div class="p-5 rounded-4" style="background: linear-gradient(90deg, #d4af37 , #ffc134); color:#fff;">
+
+            <!-- TITRE PRINCIPAL -->
+            <h1 class="fw-bold display-5 mb-3">UN BESOIN ?<br>UNE QUESTION ?</h1>
+            <h4 class="fw-semibold mb-1">CONTACTEZ-NOUS PAR MAIL</h4>
+
+            <!-- TEXTE INTRODUCTIF -->
+            <p class="mb-3">
+              Notre équipe est à votre écoute. Remplissez le formulaire de contact,
+              nous vous répondrons dans les plus brefs délais.
+            </p>
+          </div>
+
+          <!-- ===================== ZONE D'INTERVENTION — VERSION PREMIUM ===================== -->
+          <div class="zone-intervention-box rounded-4 p-4 mt-4">
+
+            <h5 class="zone-title fw-bold mb-3">ZONE D’INTERVENTION :</h5>
+
+            <ul class="zone-list list-unstyled m-0">
+              <li><i class="fa-solid fa-check"></i> Fréjus</li>
+              <li><i class="fa-solid fa-check"></i> Saint-Raphaël</li>
+              <li><i class="fa-solid fa-check"></i> Saint-Aygulf</li>
+              <li><i class="fa-solid fa-check"></i> Roquebrune</li>
+              <li><i class="fa-solid fa-check"></i> Les Issambres</li>
+              <li><i class="fa-solid fa-check"></i> Sainte-Maxime</li>
+            </ul>
+
+          </div>
+          <!-- ===================== FIN ZONE D'INTERVENTION ===================== -->
+        </div>
+
+
+
+
+        <!-- ===================== COLONNE FORMULAIRE ===================== -->
+        <div class="col-lg-6">
+          <form action="https://formspree.io/f/xyzvojgy" method="POST" enctype="multipart/form-data"
+            class="p-5 bg-white shadow-sm rounded-4 text-dark border">
+
+            <div class="row">
+              <h5>Formulaire de contact</h5>
+              <div class="col-md-6 mb-3">
+                <label class="form-label">Nom *</label>
+                <input type="text" name="nom" class="form-control" required placeholder="Nom">
+              </div>
+
+              <div class="col-md-6 mb-3">
+                <label class="form-label">Prénom *</label>
+                <input type="text" name="prenom" class="form-control" required placeholder="Prénom">
+              </div>
+
+              <div class="col-md-6 mb-3">
+                <label class="form-label">Email *</label>
+                <input type="email" name="email" class="form-control" required placeholder="Email">
+              </div>
+
+              <div class="col-md-6 mb-3">
+                <label class="form-label">Téléphone</label>
+                <input type="text" name="telephone" class="form-control" placeholder="Téléphone">
+              </div>
+
+              <div class="col-md-12 mb-3">
+                <label class="form-label">Objet de la demande *</label>
+                <select name="objet" class="form-select" required>
+                  <option value="devis">Demande de devis</option>
+                  <option value="renseignement">Demande de renseignement</option>
+                  <option value="urgence">Urgence / Intervention rapide</option>
+                </select>
+              </div>
+
+              <div class="col-md-12 mb-4">
+                <label class="form-label">Message *</label>
+                <textarea name="message" class="form-control" rows="5" required placeholder="Votre message"></textarea>
+              </div>
+            </div>
+
+            <input type="hidden" name="_subject" value="Nouveau message — GoodLoc'Clean">
+
+            <button type="submit" class="btn w-100 fw-bold py-3">
+              Envoyer
+            </button>
+
+          </form>
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+
+
+  <!-- ===========================================================================
+     FOOTER GOODLOC'CLEAN — VERSION PREMIUM (FOND BLANC / TEXTE NOIR / ICONES FA)
+     Footer élégant, parfaitement lisible, très professionnel, ultra commenté.
+     =========================================================================== -->
+
+  <footer id="footer-glclean" class="footer-glclean bg-white text-dark pt-5 pb-4">
+    <!-- ============================
+       CONTAINER PRINCIPAL
+       ============================ -->
+    <div class="container">
+      <!-- ======================================================================
+         SECTION PRINCIPALE DU FOOTER — 2 COLONNES :
+         GAUCHE : Informations de contact
+         DROITE : Liens légaux
+         ====================================================================== -->
+      <div class="row align-items-start justify-content-between">
+        <!-- ==============================================================
+           COLONNE 1 — INFORMATIONS DE CONTACT
+           ============================================================== -->
+        <div class="col-lg-6 col-md-6 mb-4">
+          <!-- Titre Contact -->
+          <h4 class="footer-title text-uppercase fw-bold mb-4">
+            <i class="fa-solid fa-address-book me-2"></i>Contact
+          </h4>
+
+          <!-- Adresse complète -->
+          <p class="footer-contact-item mb-2">
+            <i class="fa-solid fa-location-dot me-2 text-gold"></i>
+            342 Avenue Jean Lachenaud les Vallons de Cais, 83600 Fréjus
+          </p>
+
+          <!-- Téléphone -->
+          <p class="footer-contact-item mb-2">
+            <i class="fa-solid fa-phone me-2 text-gold"></i>
+            <a href="tel:+33622106071" class="footer-link">
+              06 22 10 60 71
+            </a>
+          </p>
+
+          <!-- Email -->
+          <p class="footer-contact-item mb-3">
+            <i class="fa-solid fa-envelope me-2 text-gold"></i>
+            <a href="mailto:gl-clean@hotmail.com" class="footer-link">
+              gl-clean@hotmail.com
+            </a>
+          </p>
+          </p>
+
+          <!-- ==============================================================
+           COLONNE 2 — INFORMATIONS LÉGALES
+           ============================================================== -->
+          <div class="col-lg-4 col-md-6 mb-4">
+            <!-- Titre -->
+            <h4 class="footer-title text-uppercase fw-bold mb-4">
+              <i class="fa-solid fa-scale-balanced me-2"></i>Informations
+              légales
+            </h4>
+
+            <ul class="list-unstyled footer-links-list">
+              <!-- Mentions légales -->
+              <li class="mb-3">
+                <i class="fa-solid fa-file-contract me-2 text-gold"></i>
+                <a href="#" id="open-legal" class="footer-link">Mentions légales</a>
+              </li>
+            </ul>
+          </div>
+        </div>
+        <!-- ==============================================================
+           FIN COLONNE 1
+           ============================================================== -->
+        <!-- Logo GoodLoc'Clean -->
+        <div class="footer-logo-wrapper mb-3">
+          <img src="public/assets/images/logo.webp" alt="Logo GoodLoc'Clean - Sans une trace" class="footer-logo-img"
+            loading="lazy" decoding="async" />
+        </div>
+
+        <!-- ===================== -->
+          <!-- RÉSEAUX SOCIAUX       -->
+          <!-- ===================== -->
+          <div class="footer-socials d-flex align-items-center gap-3">
+
+            <!-- Instagram -->
+            <a href="https://www.instagram.com/good.lclean?igsh=YThoOGgyZnM4MXUw" target="_blank"
+              rel="noopener noreferrer" class="social-link insta">
+              <i class="fa-brands fa-instagram"></i>
+            </a>
+
+            <!-- Facebook -->
+            <a href="https://www.facebook.com/share/1BcVQpzjfD/" target="_blank" rel="noopener noreferrer"
+              class="social-link facebook">
+              <i class="fa-brands fa-facebook"></i>
+            </a>
+
+            <!-- Google Business -->
+            <a href="https://share.google/bcTtHgn072278qJgC" target="_blank" rel="noopener noreferrer"
+              class="social-link google">
+              <i class="fa-brands fa-google"></i>
+            </a>
+          </div>
+
+
+
+
+        <!-- ==============================================================
+           FIN COLONNE 2
+           ============================================================== -->
+      </div>
+
+      <!-- ==========================================================================
+         BAS DE FOOTER — COPYRIGHT CENTRÉ
+         ========================================================================== -->
+      <div class="footer-bottom text-center pt-3 mt-4 border-top">
+        <p class="small mb-0">
+          © 2025 GoodLoc'Clean — Tous droits réservés<br />
+          <span class="fw-semibold">Développé par WK Dev Studio</span>
+        </p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ========================================================= -->
+  <!-- MODALE DE CONFIRMATION ULTRA PREMIUM -->
+  <!-- ========================================================= -->
+  <div id="confirm-modal" class="confirm-modal-overlay">
+    <div class="confirm-modal">
+      <h3 class="confirm-title">Souhaitez-vous laisser un avis ?</h3>
+      <div class="confirm-buttons">
+        <button id="confirm-yes" class="btn-confirm-yes">Oui</button>
+        <button id="confirm-no" class="btn-confirm-no">Annuler</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =====================================================================================
+     MODALE COMPLÈTE — INFORMATIONS LÉGALES GOODLOC’CLEAN
+     Version premium — ultra commentée
+     ===================================================================================== -->
+
+  <div id="modal-legal-all" class="modal-legal">
+
+    <!-- ===== Overlay sombre derrière ===== -->
+    <div class="modal-legal-overlay" id="close-legal-all"></div>
+
+    <!-- ===== Contenu premium ===== -->
+    <div class="modal-legal-content">
+
+      <!-- Bouton fermeture -->
+      <button class="modal-legal-close" id="close-legal-all-btn">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+
+      <h2 class="modal-legal-title">Informations légales</h2>
+
+      <div class="modal-legal-text">
+
+        <!-- ====================================================== -->
+        <!-- MENTIONS LÉGALES                                       -->
+        <!-- ====================================================== -->
+        <h3>1. Mentions légales</h3>
+        <p>
+          Le présent site est édité par <strong>GoodLoc’Clean</strong>, entreprise spécialisée dans les services de
+          nettoyage professionnels.
+        </p>
+        <p><strong>Entreprise :</strong> GoodLoc’Clean<br>
+          <strong>SIRET :</strong> [À compléter]<br>
+          <strong>Adresse :</strong> [Adresse complète]<br>
+          <strong>Contact :</strong> gl-clean@hotmail.com
+        </p>
+
+        <!-- ====================================================== -->
+        <!-- POLITIQUE DE CONFIDENTIALITÉ / RGPD                   -->
+        <!-- ====================================================== -->
+        <h3>2. Politique de confidentialité (RGPD)</h3>
+        <p>
+          GoodLoc’Clean attache une grande importance à la protection de vos données personnelles.
+          Les informations collectées via le formulaire de contact sont uniquement utilisées pour répondre à vos
+          demandes.
+          Aucune donnée n’est vendue ou transmise à des tiers.
+        </p>
+
+        <h3>Données collectées</h3>
+        <p>
+          - Nom et prénom<br>
+          - Adresse e-mail<br>
+          - Numéro de téléphone<br>
+          - Message volontairement transmis via le formulaire
+        </p>
+
+        <h3>Durée de conservation</h3>
+        <p>
+          Vos données sont conservées pour une durée maximale de 12 mois, uniquement pour assurer le suivi de votre
+          demande.
+        </p>
+
+        <h3>Droit d'accès / modification / suppression</h3>
+        <p>
+          Conformément au RGPD, vous pouvez demander la modification ou la suppression de vos données en écrivant à :
+          <strong>gl-clean@hotmail.com</strong>
+        </p>
+
+        <!-- ====================================================== -->
+        <!-- POLITIQUE DE COOKIES                                  -->
+        <!-- ====================================================== -->
+        <h3>3. Politique de cookies</h3>
+        <p>
+          Ce site n’utilise que des cookies strictement nécessaires à son fonctionnement (statistiques Cloudflare,
+          sécurité, performance).
+          Aucun cookie publicitaire ou de tracking n'est installé.
+        </p>
+
+        <!-- ====================================================== -->
+        <!-- CONDITIONS D’UTILISATION                               -->
+        <!-- ====================================================== -->
+        <h3>4. Conditions d’utilisation</h3>
+        <p>
+          L’utilisateur s’engage à utiliser le site de manière conforme à la législation française.
+          Toute tentative de dégradation, d’accès non autorisé ou d’atteinte au fonctionnement du site est strictement
+          interdite.
+        </p>
+
+        <!-- ====================================================== -->
+        <!-- PROPRIÉTÉ INTELLECTUELLE                               -->
+        <!-- ====================================================== -->
+        <h3>5. Propriété intellectuelle</h3>
+        <p>
+          L’ensemble des contenus (textes, images, logos, graphismes, design, animations, etc.) présents sur ce site
+          sont la propriété exclusive de GoodLoc’Clean.
+          Toute reproduction est interdite sans autorisation écrite.
+        </p>
+
+        <!-- ====================================================== -->
+        <!-- RESPONSABILITÉ                                         -->
+        <!-- ====================================================== -->
+        <h3>6. Responsabilité</h3>
+        <p>
+          GoodLoc’Clean ne saurait être tenue responsable en cas de mauvaise utilisation du site ou d’interruption due à
+          la maintenance.
+        </p>
+
+        <!-- ====================================================== -->
+        <!-- CONTACT                                                -->
+        <!-- ====================================================== -->
+        <h3>7. Contact</h3>
+        <p>
+          Pour toute question : <strong>gl-clean@hotmail.com</strong>
+        </p>
+
+      </div>
+    </div>
+  </div>
+
+
+
+
+  <!-- ===========================================================================
+     FIN FOOTER GOODLOC'CLEAN
+     =========================================================================== -->
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
+    integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz"
+    crossorigin="anonymous"></script>
+
+  <script src="/public/js/script.js"></script>
+</body>
+
+</html>

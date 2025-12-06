@@ -1,0 +1,50 @@
+[
+  {
+    "id": 1764242260647,
+    "nom": "emmie arnaud",
+    "message": "Entreprise très sérieuse, des services adaptés à leur clientèle. Un travail de qualité sur ma voiture je recommande.",
+    "note": 5,
+    "statut": "valide",
+    "date": "2025-11-27T11:17:40.647Z"
+  },
+  {
+    "id": 1764242296729,
+    "nom": "Damien Khelifaoui",
+    "message": "Bonne entreprise avec un travail serieux et de bons tarifs. Nettoyage de ma voiture et de mon appartement impeccable je recommande",
+    "note": 5,
+    "statut": "valide",
+    "date": "2025-11-27T11:18:16.729Z"
+  },
+  {
+    "id": 1764242311472,
+    "nom": "Sabine Steppich",
+    "message": "Étant Directrice d une Conciergerie je travaille\nAvec Good Loc‘ Clean depuis plus d un an et je suis ravie!! Je leur fait confiance à 100%!",
+    "note": 5,
+    "statut": "valide",
+    "date": "2025-11-27T11:18:31.472Z"
+  },
+  {
+    "id": 1764242317503,
+    "nom": "Sab Dromch",
+    "message": "Je travaille avec la société GoodLoc'Clean depuis la saison 2023 et je peux confirmer que cette société est consciencieuse et professionnelle.Je recommande !",
+    "note": 5,
+    "statut": "valide",
+    "date": "2025-11-27T11:18:37.503Z"
+  },
+  {
+    "id": 1764242330920,
+    "nom": "Elodie wlosniewki",
+    "message": "Prestation impeccable",
+    "note": 5,
+    "statut": "valide",
+    "date": "2025-11-27T11:18:50.920Z"
+  },
+  {
+    "id": 1764976350892,
+    "nom": "Clem Iff",
+    "message": "Merci a goodloc clean pour leur sérieux et leur professionnalisme.\nJe ferais uniquement appel uniquement a vous maintenant.\nJe recommande vivement",
+    "note": 5,
+    "statut": "valide",
+    "date": "2025-12-05T23:12:30.892Z"
+  }
+]

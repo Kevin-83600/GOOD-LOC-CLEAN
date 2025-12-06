@@ -1,0 +1,1492 @@
+/* ==========================================================================
+   GOODLOC’CLEAN — CSS GLOBAL REFACTO
+   Thème: Noir (#000), Doré (#D4AF37), Accent bleu
+   Objectifs: structure sémantique, zéro doublon, responsivité renforcée
+   ========================================================================== */
+
+/* === 1) VARIABLES GLOBALES ================================================= */
+:root {
+  --text: #f2f2f3; /* texte principal */
+  --muted: #a9abae; /* texte atténué */
+  --gold: #d4af37; /* doré principal */
+  --gold-600: #b4942f; /* doré hover */
+  --blue: #00aeff; /* accent doux */
+  --radius: 12px; /* arrondis par défaut */
+  --radius-lg: 18px; /* grands arrondis */
+  --t-fast: 0.15s ease-in-out; /* transitions rapides */
+  --t-mid: 0.25s ease; /* transitions moyennes */
+}
+
+/* STYLE GLOBALE */
+/* ================================================== */
+/* UTILITAIRES TEXT SHADOW — compatibles Bootstrap */
+/* ================================================== */
+.text-shadow {
+  text-shadow: 0 4px 5px rgb(0 0 0); /* ombre standard */
+}
+
+.text-shadow-lg {
+  text-shadow: 0 6px 8px rgb(0 0 0); /* ombre plus prononcée */
+}
+
+.text-shadow-gold {
+  text-shadow: 0 2px 10px rgba(212, 175, 55, 0.8); /* effet doré premium */
+}
+
+.border {
+  border: 1px solid #d9d9d9 !important;
+}
+
+.text-justify {
+  text-align: justify !important;
+}
+
+.line {
+  background: #fff;
+  border: solid #ffffff 1px;
+}
+
+/* === 2) RESET + BASE ACCESSIBILITÉ ========================================= */
+*,
+*::before,
+*::after {
+  box-sizing: border-box; /* src: reset */
+  margin: 0;
+  padding: 0;
+}
+html {
+  scroll-behavior: smooth;
+  margin: 0;
+}
+body {
+  background: #ffffff;
+  color: var(--text);
+  font-family: system-ui, "Poppins", sans-serif;
+  line-height: 1.6;
+  font-size: 1rem;
+}
+main {
+  margin-top: 5.4rem;
+} /* marge sous navbar fixe */
+
+img,
+video {
+  max-width: 100%;
+  height: auto;
+}
+video {
+  object-fit: cover;
+  display: block;
+}
+
+/* === 3) NAVBAR ============================================================= */
+.navbar {
+  background: rgb(255, 255, 255) !important;
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid #d4af37 !important;
+  transition: all var(--t-mid);
+}
+.navbar-brand img {
+  height: 60px;
+  width: auto;
+}
+.nav-link {
+  color: #000000 !important;
+  transition: color var(--t-fast);
+  font-weight: 600;
+  transform: scale(1) ease-out;
+  transition: transform 0.3s ease;
+}
+.nav-link:hover {
+  color: var(--gold) !important;
+  transform: scale(1.05);
+}
+
+/* ================================================== */
+/* NAV-LINK — effet adouci sur mobile/tablette */
+/* ================================================== */
+
+/* Écrans inférieurs à 992px (menu burger Bootstrap) */
+@media (max-width: 991.98px) {
+  .nav-link {
+    transition: transform 0.25s ease, color 0.3s ease;
+  }
+
+  .nav-link:hover {
+    transform: scale(1.01); /* ✅ effet très léger */
+  }
+
+  /* Pour garder un bon alignement visuel dans le menu mobile */
+  .navbar-nav .nav-link {
+    display: block;
+    padding: 0.6rem 0;
+  }
+}
+
+/* ================================================== */
+/* BOUTON BURGER ANIMÉ — transformation en croix */
+/* ================================================== */
+
+.custom-toggler {
+  position: relative;
+  width: 30px;
+  height: 20px;
+  border: none;
+  background: transparent;
+  outline: none !important;
+  box-shadow: none !important;
+  z-index: 1000;
+}
+
+.custom-toggler:focus {
+  outline: none !important;
+  box-shadow: none !important;
+}
+
+/* === Les 3 barres === */
+.toggler-line {
+  display: block;
+  position: absolute;
+  width: 100%;
+  height: 3px;
+  background-color: #000; /* noir */
+  border-radius: 2px;
+  left: 0;
+  transition: all 0.35s ease-in-out;
+}
+
+/* Position initiale des barres */
+.toggler-line.top {
+  top: 0;
+}
+.toggler-line.middle {
+  top: 50%;
+  transform: translateY(-50%);
+}
+.toggler-line.bottom {
+  bottom: 0;
+}
+
+/* === Quand le menu est ouvert === */
+.custom-toggler[aria-expanded="true"] .top {
+  transform: rotate(45deg);
+  top: 50%;
+  background-color: var(--gold);
+}
+
+.custom-toggler[aria-expanded="true"] .middle {
+  opacity: 0;
+  transform: translateX(100%);
+}
+
+.custom-toggler[aria-expanded="true"] .bottom {
+  transform: rotate(-45deg);
+  bottom: 50%;
+  background-color: var(--gold);
+}
+
+/* Hover visuel léger */
+.custom-toggler:hover .toggler-line {
+  background-color: var(--gold);
+}
+
+/* ================================================== */
+/* Suppression du contour au clic sur le bouton burger */
+/* ================================================== */
+.navbar-toggler:focus,
+.navbar-toggler:active,
+.navbar-toggler:focus-visible {
+  outline: none !important; /* supprime le halo bleu */
+  box-shadow: none !important; /* supprime l’ombre Bootstrap */
+  border-color: transparent !important; /* supprime le bord doré si présent */
+}
+
+/* === 4) SECTION HERO (vidéo de fond) ====================================== */
+#hero {
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-height: 100vh;
+  margin-top: 5.4rem;
+  overflow: hidden; /* src: hero */
+}
+#hero video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: 0;
+}
+#hero .container {
+  position: relative;
+  z-index: 1;
+  text-align: center;
+  display: flex;
+}
+
+/* Titre principal */
+#hero h1 {
+  font-family: "Playfair Display", serif;
+  font-size: clamp(2rem, 5vw + 2rem, 7rem);
+  color: #ffb907a6;
+  margin-bottom: -2rem;
+}
+/* Sous-texte */
+#hero .lead {
+  text-align: center !important;
+  color: #f5f5f5;
+  /* font-size: clamp(1rem, 1vw + 1.5rem, 4rem); */
+  margin-top: 1rem;
+}
+/* CTA */
+.btn.btn-warning {
+  border-radius: 999px;
+  border: 1px solid var(--gold);
+  background: var(--gold);
+  color: #111;
+  font-weight: 600;
+  transition: all var(--t-fast);
+}
+.btn.btn-warning:hover {
+  background: #111;
+  color: var(--gold);
+}
+
+/* === 5) SECTION PRÉSENTATION ============================================== */
+/* Fond image + voile pour lisibilité */
+#presentation {
+  position: relative;
+  background: url("../assets/images/sol.webp") center/cover no-repeat;
+  background-attachment: fixed; /* effet premium desktop */
+  border-top: 1px solid #d4af37 !important;
+  border-bottom: 1px solid #d4af37 !important;
+  isolation: isolate;
+  padding: 10rem 0;
+  padding-bottom: 10rem;
+  z-index: 0; /* src: overlay */
+}
+#presentation::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.59); /* voile sombre */
+  z-index: 0;
+}
+#presentation > .container {
+  position: relative;
+  z-index: 1;
+  padding-bottom: 2rem;
+}
+
+/* #presentation .text {
+  background: var(--gold);
+  padding: 2rem;
+  border-radius: 1rem;
+} */
+
+#presentation h1 {
+  font-weight: 400;
+  font-size: 4rem;
+  text-align: center;
+  color: #ffffff;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin-bottom: 2rem !important;
+  margin-top: -7rem;
+}
+
+#presentation h2 {
+  color: var(--gold);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin-bottom: 0 !important;
+}
+
+#presentation strong {
+  color: var(--gold);
+}
+
+/* === Uniformisation des images du carrousel === */
+#carouselGoodloc .carousel-item img {
+  width: 100%;
+  height: 420px; /* ← hauteur fixe parfaite desktop/tablette */
+  object-fit: cover; /* recadre sans déformer */
+  object-position: center;
+  display: block;
+  border-radius: 1rem;
+}
+.carousel-indicators {
+  margin-bottom: 2rem;
+}
+
+/* ================================================== */
+/* SECTION SERVICES — version finale responsive & tactile */
+/* ================================================== */
+
+/* === Fond premium et structure principale === */
+#services {
+  position: relative;
+  background: #ffff !important;
+  /* background: url("../assets/images/vitre.webp") center/cover no-repeat;
+  background-attachment: fixed;
+  isolation: isolate; */
+  z-index: 0;
+  color: #000000;
+  margin: 0;
+  margin-top: 4rem;
+}
+
+/* Le contenu reste au-dessus du voile */
+#services > .container {
+  position: relative;
+  z-index: 1;
+  padding-bottom: 2rem;
+  overflow: visible; /* on garde le comportement actuel */
+
+  /* ✅ FULL WIDTH comme la section avis */
+  width: 100%;
+  max-width: 100%;
+  padding-left: 0;
+  padding-right: 0;
+}
+
+/* === En-tête de section === */
+#services header h2 {
+  font-size: 4rem;
+  text-transform: uppercase;
+  font-weight: 300;
+  color: var(--gold);
+  letter-spacing: 1px;
+  margin-top: -5rem;
+  margin-bottom: 5rem;
+}
+#services header p {
+  font-size: 2rem;
+  line-height: normal;
+}
+
+#services header p span {
+  color: var(--blue);
+}
+
+/* ================================================== */
+/* SLIDER SERVICES — défilement horizontal fluide */
+/* ================================================== */
+
+.services-slider,
+.services-slider * {
+  user-select: none;
+  -webkit-user-select: none;
+  -ms-user-select: none;
+}
+
+.services-slider {
+  display: flex;
+  flex-wrap: nowrap;
+  gap: 2rem;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  -webkit-overflow-scrolling: touch;
+  padding: 3rem 2rem;
+
+  width: 100%; /* ✅ largeur propre, pas de débordement */
+  max-width: 100%; /* ✅ empêche tout dépassement */
+  margin: 0 auto; /* ✅ centrage parfait sans hack */
+  transform: none; /* ❗ supprime la translation problématique */
+
+  scroll-behavior: smooth;
+  cursor: grab;
+}
+
+/* Cache totalement la scrollbar sur tous navigateurs */
+.services-slider::-webkit-scrollbar {
+  display: none;
+}
+.services-slider {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Effet main au survol (expérience tactile simulée sur desktop) */
+.services-slider:hover {
+  cursor: grab;
+}
+.services-slider:active {
+  cursor: grabbing;
+}
+
+/* ================================================== */
+/* CARTES DE SERVICE */
+/* ================================================== */
+
+/* --- Style général des cartes --- */
+.service-card-luxe {
+  scroll-snap-align: center; /* ancrage propre sur chaque carte */
+  background: #ffffff;
+  color: #000 !important;
+  border-radius: 16px;
+  box-shadow: 0 4px 18px rgba(0, 0, 0, 0.08);
+  border: 1px solid #d9d9d9 !important;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  transition: transform var(--t-mid), box-shadow var(--t-mid);
+}
+
+/* === Hauteur uniforme pour TOUTES les cartes === */
+.service-card-luxe {
+  min-height: 330px !important; /* hauteur identique sur toutes les cartes */
+  display: flex;
+  flex-direction: column;
+}
+
+.service-card-luxe.card-active {
+  transform: translateY(-12px);
+}
+
+/* Carte active, collapse ouvert → plus aucun décalage */
+.service-card-luxe.card-active.card-open {
+  transform: translateY(0);
+}
+
+/* --- Image haute --- */
+.service-bg {
+  height: auto;
+  overflow: hidden;
+  position: relative;
+  border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+}
+.service-bg img {
+  width: 100%;
+  height: 100%;
+  object-position: center;
+  transition: transform var(--t-mid), filter var(--t-mid);
+}
+
+/* --- Titres --- */
+.service-header {
+  background: transparent;
+}
+
+/* .service-header,
+.air-bnb,
+.utilitaire,
+.bateau {
+  margin-top: -1rem !important;
+} */
+.service-header h3 {
+  text-transform: uppercase;
+  color: var(--gold);
+  font-weight: 700;
+  font-size: 1rem;
+  text-align: center;
+}
+.service-header p {
+  color: #414141;
+  font-size: 0.95rem;
+  margin-bottom: 0;
+  text-align: center;
+}
+
+/* ================================================== */
+/* SÉPARATEUR PREMIUM — ligne dorée en dégradé */
+/* ================================================== */
+hr.separateur {
+  border: none; /* retire le style par défaut */
+  height: 2px;
+  width: 90%;
+  margin: 2rem auto; /* espace vertical */
+  border-radius: 50px; /* bords adoucis */
+  background: linear-gradient(
+    90deg,
+    rgba(212, 175, 55, 0) 0%,
+    /* transparent au début */ rgba(212, 175, 55, 0.8) 25%,
+    /* doré intense au centre */ rgba(255, 215, 120, 1) 50%,
+    /* doré clair lumineux */ rgba(212, 175, 55, 0.8) 75%,
+    /* retour doré moyen */ rgba(212, 175, 55, 0) 100% /* transparent en fin */
+  );
+  box-shadow: 0 0 10px rgba(212, 175, 55, 0.4); /* halo doux */
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+/* --- Description --- */
+.service-desc {
+  background: transparent;
+  padding: 1rem;
+  color: #fff;
+  animation: fadeIn 0.3s ease;
+}
+.service-desc p {
+  /* font-size: 0.8rem; */
+  margin-bottom: 0.75rem;
+  color: #1c1c1c !important;
+  text-align: center;
+}
+.service-desc li {
+  color: var(--gold);
+  margin-bottom: 0.4rem;
+  font-size: 0.8rem;
+  font-weight: 500;
+}
+
+/* --- Bouton d’action interne --- */
+.service-desc .btn {
+  display: flex;
+  justify-content: center;
+  border: 1px solid var(--gold);
+  border-radius: 50px;
+  background: var(--gold);
+  color: #000;
+  font-weight: 600;
+  transition: all var(--t-fast);
+}
+.service-desc .btn:hover {
+  background: #111;
+  color: var(--gold);
+}
+
+/* --- Bouton bas de carte --- */
+.service-card-luxe button {
+  background: transparent;
+  color: var(--gold);
+  text-decoration: none;
+  font-weight: 600;
+  transition: background var(--t-fast), color var(--t-fast);
+}
+.service-card-luxe button:hover {
+  color: var(--gold-600);
+}
+
+/* ================================================== */
+/* COLLAPSE — ouverture fluide sans étirer les autres cartes */
+/* ================================================== */
+.service-card-luxe .collapse {
+  height: 0; /* fermé par défaut */
+  overflow: hidden;
+  transition: height 0.35s ease;
+}
+.service-card-luxe .collapse.show {
+  height: auto; /* libère la hauteur à l’ouverture */
+  overflow: visible;
+}
+
+/* Animation de rotation du chevron */
+.footer-card i {
+  transition: transform 0.3s ease;
+}
+.footer-card[aria-expanded="true"] i {
+  transform: rotate(180deg);
+}
+
+/* ================================================== */
+/* ICÔNE SERVICE — affichage premium remplaçant le carrousel */
+/* ================================================== */
+
+.service-icon {
+  margin-top: 1rem;
+  /* height: 260px; */
+  width: 100%;
+  border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  transition: all var(--t-mid);
+}
+
+/* Icône principale */
+.service-icon i {
+  font-size: 4rem; /* taille grande et lisible */
+  color: var(--gold); /* doré principal */
+}
+
+/* Effet au survol (cohérent avec les autres cartes) */
+.service-card-luxe:hover {
+  transform: scale(1.08);
+}
+
+.service-wrapper {
+  flex: 0 0 25%;
+  gap: 0;
+}
+
+/* SECTION */
+.avis-section {
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
+  overflow-x: hidden;
+}
+
+/* TITRES */
+.avis-title {
+  color: var(--gold);
+  font-size: 4rem;
+  font-weight: 300;
+  letter-spacing: 1px;
+}
+.avis-subtitle {
+  color: #272727b3;
+  font-size: 2rem;
+}
+
+/* ==========================================================================
+   AVIS CLIENTS — CARROUSEL MARQUEE PREMIUM (LOOP SANS SAUT)
+   ========================================================================== */
+
+/* Conteneur principal — masque le débordement */
+.avis-marquee {
+  width: 100%;
+  overflow: hidden;
+  position: relative;
+  padding: 20px 0;
+}
+
+/* Bande qui défile : contient DEUX fois la série de cartes (html + html) */
+.avis-track {
+  display: inline-flex;
+  align-items: stretch;
+  gap: 32px;
+  white-space: nowrap; /* pas de retour ENTRE les cartes */
+  will-change: transform;
+  animation: avisMarquee 60s linear infinite;
+}
+
+/* Animation : -50% = largeur exacte de la première copie → reset invisible */
+@keyframes avisMarquee {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+/* Carte d'avis (texte multi-ligne) */
+.avis-card {
+  display: inline-flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  min-width: 320px;
+  max-width: 320px;
+  padding: 10px;
+  white-space: normal; /* ✅ retour à la ligne à l’intérieur */
+  word-break: break-word; /* ✅ évite que les très longs mots débordent */
+  transition: transform 0.25s ease;
+}
+
+.avis-card:hover {
+  transform: translateY(-6px);
+}
+
+/* Ligne d'étoiles dans la carte */
+.stars i {
+  color: var(--gold);
+  font-size: 1.1rem;
+  margin-right: 3px;
+}
+
+/* Texte de l'avis (multi-ligne) */
+.avis-text {
+  color: #353535d1;
+  font-size: 0.95rem;
+  line-height: 1.5;
+  margin: 10px 0 8px;
+}
+
+/* Auteur */
+.avis-author {
+  color: var(--gold);
+  font-weight: 600;
+  font-size: 0.85rem;
+}
+
+/* ==========================================================================
+   SYSTEME D'ÉTOILES — FORMULAIRE AVIS
+   ========================================================================== */
+
+.rating {
+  display: flex;
+  gap: 8px;
+  font-size: 1.8rem;
+  cursor: pointer;
+  color: #ccc;
+}
+
+.rating .star {
+  transition: color 0.2s ease, transform 0.2s ease;
+}
+
+.rating .star:hover {
+  color: var(--gold);
+  transform: scale(1.15);
+}
+
+.rating .star.active {
+  color: var(--gold) !important;
+}
+
+/* ==========================================================================
+   FORMULAIRE AVIS — ALIGNÉ SUR LE FORMULAIRE DE CONTACT
+   (Style identique au bloc contact : fond blanc, ombre, bordure premium)
+   ========================================================================== */
+
+#laisser-avis h3 {
+  color: var(--gold);
+  font-size: 4rem;
+  text-transform: uppercase;
+  font-weight: 300;
+  letter-spacing: 1px;
+}
+
+.form-avis {
+  background: #ffffff !important; /* même fond que contact */
+  color: #000 !important;
+  padding: 0 !important; /* supprimé car géré par .form-avis-wrapper */
+  margin: 3rem 0 !important;
+  border: none !important;
+}
+
+.form-avis-wrapper {
+  background: #ffffff !important; /* fond identique contact */
+  border: 1px solid rgba(212, 175, 55, 0.25) !important; /* bordure dorée light */
+  box-shadow: 0 6px 25px rgba(0, 0, 0, 0.1) !important; /* même shadow premium */
+  border-radius: 20px !important; /* même arrondi */
+}
+
+#avis-form .form-control,
+#avis-form textarea {
+  background: #fff;
+  border: 1px solid #cccccc;
+  border-radius: 10px !important; /* cohérence avec contact-input */
+  padding: 12px;
+  font-size: 1rem;
+  color: #000;
+  transition: 0.25s ease;
+}
+
+#avis-form .form-label {
+  color: #000;
+}
+
+#avis-form .form-control:focus,
+#avis-form textarea:focus {
+  border-color: #d4af37 !important;
+  box-shadow: 0 0 10px rgba(212, 175, 55, 0.4) !important;
+}
+
+/* Bouton identique au formulaire de contact */
+#avis-form button[type="submit"] {
+  padding: 0.8rem 2.2rem;
+  border-radius: 50px !important;
+  color: rgb(0, 0, 0);
+  font-weight: 600;
+  border: 1px solid var(--gold);
+  border-radius: 50px;
+  background: var(--gold);
+  transition: 0.3s ease;
+}
+
+#avis-form button[type="submit"]:hover {
+  background: #000;
+  color: var(--gold);
+  transform: translateY(-3px);
+}
+
+/* ============================================================
+   FORMULAIRE AVIS — MASQUAGE + ANIMATIONS
+   ============================================================ */
+
+#avis-wrapper {
+  display: none;
+  animation: fadeAvis 0.35s ease;
+}
+
+@keyframes fadeAvis {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+#btn-open-avis {
+  transition: 0.25s ease;
+}
+
+#btn-open-avis:hover {
+  transform: translateY(-3px);
+}
+
+/* Notification moderne */
+#notif-avis {
+  position: fixed;
+  bottom: 30px;
+  right: 30px;
+  background: #1bcc38;
+  color: #ffffff;
+  padding: 15px 30px;
+  border-radius: 12px;
+  box-shadow: 0 6px 25px rgba(0, 0, 0, 0.25);
+  font-weight: 600;
+  opacity: 0;
+  transform: translateY(20px);
+  pointer-events: none;
+  transition: 0.4s ease;
+  z-index: 9999;
+}
+
+#notif-avis.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ========================================================================
+   MODALE CONFIRMATION PREMIUM
+   ======================================================================== */
+
+.confirm-modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.55);
+  backdrop-filter: blur(4px);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  z-index: 99999;
+  animation: fadeIn 0.25s ease;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.confirm-modal {
+  background: #fff;
+  border-radius: 18px;
+  padding: 50px 10px;
+  width: 500px;
+  text-align: center;
+  box-shadow: 0 10px 35px rgba(0, 0, 0, 0.25);
+  animation: popIn 0.25s ease;
+}
+
+@keyframes popIn {
+  from {
+    transform: scale(0.85);
+    opacity: 0;
+  }
+  to {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+.confirm-title {
+  margin: 0 0 30px;
+  font-size: 2rem;
+  font-weight: 300;
+  color: #d4af37;
+}
+
+.confirm-text {
+  font-size: 16px;
+  color: #444;
+  margin-bottom: 25px;
+}
+
+.confirm-buttons {
+  display: flex;
+  gap: 15px;
+  justify-content: center;
+}
+
+.btn-confirm-yes {
+  background: #1bcc38;
+  color: #fff;
+  border: none;
+  padding: 10px 22px;
+  border-radius: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.btn-confirm-yes:hover {
+  background: #31ef51;
+  transform: translateY(-3px);
+}
+
+.btn-confirm-no {
+  background: #e61b1b;
+  color: #fff;
+  border: none;
+  padding: 10px 22px;
+  border-radius: 50px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.btn-confirm-no:hover {
+  background: #ff5656;
+  transform: translateY(-3px);
+}
+
+/* ================================================== */
+/* FIN SECTION */
+/* ================================================== */
+
+/* ==========================================================================
+   FORMULAIRE DE CONTACT ULTRA PREMIUM — GOODLOC'CLEAN
+   Fond noir + image + voile + glassmorphism
+   ========================================================================== */
+
+/* ============================
+   ZONE D’INTERVENTION — STYLE PREMIUM
+   ============================ */
+
+.zone-intervention-box {
+  background: rgba(255, 255, 255, 0.15);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-left: 4px solid #ffffff;
+  color: #000000;
+}
+
+.zone-title {
+  font-size: 1.3rem;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+}
+
+.zone-list li {
+  font-size: 1.2rem;
+  font-weight: 500;
+  margin-bottom: 8px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.zone-list i {
+  color: var(--blue);
+  background: #fff;
+  padding: 4px;
+  border-radius: 50%;
+  font-size: 0.9rem;
+}
+
+#contact {
+  border-top: 1px solid #d4af37 !important;
+  border-bottom: 1px solid #d4af37 !important;
+}
+
+.contact-section {
+  background: #ffff;
+  padding: 8rem 0;
+  color: #000;
+}
+
+/* Voile noir */
+.contact-overlay {
+  position: absolute;
+  inset: 0;
+  /* background: rgba(0, 0, 0, 0.78); */
+  z-index: 0;
+}
+
+/* Wrapper */
+.contact-wrapper {
+  position: relative;
+  z-index: 2;
+  max-width: 850px;
+  padding: 2rem;
+  border-radius: 20px;
+}
+
+/* Titres */
+.contact-title {
+  color: #d4af37;
+  font-weight: 800;
+  text-transform: uppercase;
+  font-size: 2rem;
+  letter-spacing: 1px;
+  margin-top: -5rem;
+}
+
+.contact-subtitle {
+  color: #242424;
+  font-size: 1rem;
+}
+
+/* Formulaire */
+.contact-form {
+  background: rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(10px);
+  padding: 2rem;
+  border-radius: 20px;
+  border: 1px solid rgba(212, 175, 55, 0.25);
+  box-shadow: 0 6px 25px rgba(0, 0, 0, 0.4);
+}
+
+/* Champs */
+.contact-input {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(212, 175, 55, 0.25);
+  color: #000;
+  border-radius: 10px;
+  transition: 0.25s ease;
+}
+
+.contact-input:focus {
+  background: rgba(255, 255, 255, 0.12);
+  border-color: #d4af37;
+  box-shadow: 0 0 10px rgba(212, 175, 55, 0.4);
+  color: #000;
+}
+
+#contact .btn {
+  background: var(--gold);
+  color: #000;
+  padding: 0.8rem 2.2rem;
+  border-radius: 50px;
+  transition: 0.3s ease;
+}
+
+#contact .btn:hover {
+  background: #000;
+  color: var(--gold);
+  transition: 0.3s ease;
+  transform: translateY(-3px);
+}
+
+#contact .img-zone {
+  max-width: 70%;
+}
+
+.img-zone img {
+  display: block; /* Permet un vrai centrage */
+  max-width: 80%; /* Comme ton screenshot */
+  height: auto;
+}
+
+/* ===========================================================================
+   FOOTER GOODLOC'CLEAN — VERSION PREMIUM (BLANC / NOIR / OR)
+   Responsive, élégant, lisibilité maximale, icônes Font Awesome intégrées.
+   Ultra commenté pour une maintenance parfaite.
+   =========================================================================== */
+
+/* ---------------------------------------------------------------
+   WRAPPER GLOBAL DU FOOTER
+   Fond blanc + texte noir (respect du thème demandé)
+   --------------------------------------------------------------- */
+#footer-glclean {
+  background-color: #ffffff; /* fond blanc pur */
+  color: #111111; /* texte noir profond */
+  padding-top: 3rem;
+  padding-bottom: 3rem;
+}
+
+/* ---------------------------------------------------------------
+   TITRES DES SECTIONS (CONTACT / INFORMATIONS LÉGALES)
+   Style propre, premium, bien espacé
+   --------------------------------------------------------------- */
+#footer-glclean .footer-title {
+  color: #111111; /* noir lisible */
+  font-size: 1.15rem;
+  letter-spacing: 0.5px;
+  margin-bottom: 1.25rem;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+/* ---------------------------------------------------------------
+   LIENS DU FOOTER
+   - Noir très lisible
+   - Léger hover doré pour effet luxe
+   --------------------------------------------------------------- */
+#footer-glclean .footer-link {
+  color: #111111; /* noir */
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+#footer-glclean .footer-link:hover {
+  color: #d4af37; /* or premium */
+  text-decoration: underline; /* touche élégante */
+}
+
+/* ---------------------------------------------------------------
+   ICONES DANS LE FOOTER
+   - Icônes FontAwesome
+   - Léger ton or pour cohérence GoodLoc’Clean
+   --------------------------------------------------------------- */
+.text-gold {
+  color: #d4af37 !important; /* or */
+}
+
+/* ---------------------------------------------------------------
+   LISTE DES LIENS LÉGAUX
+   --------------------------------------------------------------- */
+#footer-glclean .footer-links-list li {
+  margin-bottom: 0.75rem; /* espacement optimal */
+}
+
+/* ============================================================================
+   FOOTER — ICÔNES RÉSEAUX SOCIAUX PREMIUM
+   ============================================================================ */
+
+.footer-socials {
+  justify-content: center;
+}
+
+.footer-socials .social-link {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 55px;
+  height: 55px;
+  border-radius: 12px;
+  font-size: 26px;
+  color: #000000;
+  transition: all 0.25s ease-in-out;
+  text-decoration: none;
+}
+
+.footer-socials .social-link:hover {
+  color: var(--gold);
+  transform: translateY(-4px);
+}
+
+/* ---------------------------------------------------------------
+   ZONE LOGO
+   - Logo centré
+   - Taille maîtrisée, pas de distorsion
+   --------------------------------------------------------------- */
+#footer-glclean .footer-logo-wrapper {
+  display: flex; /* obligatoire pour centrer */
+  justify-content: center; /* centre horizontalement */
+  align-items: center; /* centre verticalement */
+  width: 100%; /* occupe toute la largeur */
+  max-width: 260px; /* garde ta limite */
+  margin: 0 auto; /* centre le conteneur */
+}
+
+#footer-glclean .footer-logo-img {
+  width: 100%; /* image responsive */
+  height: auto; /* respect proportions */
+  object-fit: contain;
+  margin-left: -1rem;
+  margin-top: 6rem;
+}
+
+/* ---------------------------------------------------------------
+   BAS DU FOOTER — COPYRIGHT
+   --------------------------------------------------------------- */
+#footer-glclean .footer-bottom {
+  border-top: 1px solid rgba(0, 0, 0, 0.15); /* ligne fine, premium */
+  margin-top: 2rem;
+}
+
+#footer-glclean .footer-bottom p {
+  font-size: 0.85rem;
+  color: #111111;
+  opacity: 0.85; /* lisibilité parfaite */
+}
+
+/* =============================================================================
+   MODALE TOUT-EN-UN — MENTIONS LÉGALES GOODLOC’CLEAN
+   ============================================================================= */
+
+/* Conteneur global */
+.modal-legal {
+  position: fixed;
+  inset: 0;
+  display: none;
+  justify-content: center;
+  align-items: center;
+  z-index: 99999;
+}
+
+/* Overlay sombre */
+.modal-legal-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.6);
+  backdrop-filter: blur(3px);
+}
+
+/* Contenu */
+.modal-legal-content {
+  position: relative;
+  z-index: 2;
+  width: min(750px, 92%);
+  max-height: 82vh;
+  overflow-y: auto;
+  background: #ffffff;
+  border-radius: 18px;
+  padding: 35px;
+  box-shadow: 0 0 25px rgba(0, 0, 0, 0.25);
+  animation: modalFadeIn 0.2s ease-out;
+}
+
+/* Animation */
+@keyframes modalFadeIn {
+  from {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* Titres */
+.modal-legal-title {
+  margin-bottom: 25px;
+  font-size: 2rem;
+  color: #d4a637;
+  font-weight: 700;
+}
+
+/* Sections */
+.modal-legal-text h3 {
+  margin-top: 22px;
+  font-size: 1.35rem;
+  color: #292929;
+}
+
+.modal-legal-text p {
+  line-height: 1.65;
+  margin: 8px 0;
+  color: #333;
+}
+
+.modal-legal-text p strong {
+  color: var(--gold);
+}
+
+/* Bouton X */
+.modal-legal-close {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  background: transparent;
+  border: none;
+  padding: 10px 12px;
+  border-radius: 50%;
+  color: #000000;
+  cursor: pointer;
+  font-size: 1.2rem;
+}
+
+.modal-legal-close:hover {
+  color: var(--gold);
+}
+
+/* Classe d’ouverture */
+.modal-legal.show {
+  display: flex;
+}
+
+/* ===========================================================================
+   RESPONSIVE DESIGN — ULTRA OPTIMISÉ
+   Mobile-first (déjà optimisé), puis montée progressive.
+   =========================================================================== */
+
+/* ---------------------------------------------------------------
+   TABLETTES (≥ 768px)
+   Amélioration des espacements et titres
+   --------------------------------------------------------------- */
+@media (min-width: 768px) {
+  #footer-glclean {
+    padding-top: 3.5rem;
+    padding-bottom: 3.5rem;
+  }
+
+  #footer-glclean .footer-title {
+    font-size: 1.25rem;
+  }
+
+  #footer-glclean .footer-logo-wrapper {
+    max-width: 280px;
+  }
+}
+
+/* ---------------------------------------------------------------
+   DESKTOP (≥ 992px)
+   Grille plus aérée, lisibilité maximale
+   --------------------------------------------------------------- */
+@media (min-width: 992px) {
+  #footer-glclean {
+    padding-top: 4rem;
+    padding-bottom: 4rem;
+    margin: 0 auto;
+  }
+
+  #footer-glclean .footer-bottom p {
+    font-size: 0.95rem;
+    opacity: 0.9;
+  }
+
+  #footer-glclean .footer-logo-wrapper {
+    max-width: 300px;
+  }
+}
+
+/* ---------------------------------------------------------------
+   GRANDE DENSITÉ (≥ 1400px)
+   Aspect premium haut de gamme
+   --------------------------------------------------------------- */
+@media (min-width: 1400px) {
+  #footer-glclean .footer-title {
+    font-size: 1.35rem;
+  }
+
+  #footer-glclean .footer-logo-wrapper {
+    max-width: 330px;
+  }
+}
+
+/* ================================================== */
+/* ANIMATION D’APPARITION */
+/* ================================================== */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* =========================================== */
+/* RESPONSIVITE MOBILE TABLETTE ET DESKTOP */
+/* =========================================== */
+
+@media (max-width: 992px) {
+  .service-wrapper {
+    flex: 0 0 35%;
+    gap: 0;
+  }
+}
+
+/* Ajustement automatique sur mobile */
+@media (max-width: 576px) {
+  #carouselGoodloc .carousel-item img {
+    height: 280px; /* hauteur réduite pour écran mobile */
+  }
+
+  #hero .container {
+    margin-top: -10rem;
+  }
+
+  .hero-content {
+    margin-top: -3rem;
+  }
+
+  #hero h1 {
+    font-size: 2.8rem;
+  }
+  #hero .lead {
+    font-size: 0.8rem;
+    margin-top: 1.5rem;
+  }
+
+  #presentation {
+    padding: 0;
+  }
+
+  #presentation h1 {
+    font-size: 2rem;
+    margin: 0;
+    margin-top: 2rem;
+    margin-bottom: 0rem !important;
+  }
+
+  .services-slider {
+    margin-top: 1rem;
+    padding: 1rem 1rem !important;
+  }
+
+  .service-wrapper {
+    flex: 0 0 85%;
+    gap: 0;
+  }
+
+  #services header h2 {
+    font-size: 2rem;
+  }
+
+  #services header p {
+    font-size: 0.8rem;
+    margin-top: -1rem;
+    text-align: center;
+    padding: 5px;
+  }
+
+  .avis-title {
+    font-size: 1.5rem;
+  }
+
+  .avis-subtitle {
+    font-size: 0.7rem;
+    margin-top: -1rem;
+    text-align: center;
+    padding: 5px;
+  }
+  .avis-text {
+    font-size: 0.85rem;
+    line-height: 1.5;
+  }
+
+  .footer-socials {
+    justify-content: center;
+  }
+
+  #footer-glclean .footer-logo-img {
+    margin-top: 0;
+  }
+}
+
+@media (max-width: 880px) {
+  #services header p {
+    font-size: 1.5rem;
+    margin-top: -0.9rem;
+  }
+}
+
+@media (max-width: 660px) {
+  #services header p {
+    font-size: 1.2rem;
+    margin-top: -0.9rem;
+  }
+}
+
+@media (max-width: 536px) {
+  #services header p {
+    font-size: 1rem;
+    margin-top: -0.9rem;
+  }
+}
+
+@media (max-width: 448px) {
+  #services header p {
+    font-size: 0.7rem;
+  }
+}

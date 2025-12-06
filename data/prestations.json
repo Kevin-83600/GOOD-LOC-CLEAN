@@ -1,0 +1,104 @@
+[
+  {
+    "id": "service1",
+    "titre": "Nettoyage AirBnB & Locations",
+    "sousTitre": "Préparez vos logements pour un accueil irréprochable",
+    "icone": "fa-solid fa-bed",
+    "image": "",
+    "description": "Offrez à vos hôtes une expérience inoubliable grâce à un service de nettoyage rapide, rigoureux et haut de gamme. Nous assurons la remise en état complète entre chaque location : literie, sols, vitres, cuisine, salle de bain et senteur d’ambiance. Adapté aux propriétaires AirBnB, résidences secondaires ou locations saisonnières.",
+    "points": [
+      "Nettoyage complet avant chaque arrivée",
+      "Réassort des produits d’accueil et linge propre",
+      "Vérification de l’hygiène et du confort"
+    ],
+    "cta": "Demander un devis",
+    "disponible": true,
+    "type": "airbnb"
+  },
+  {
+    "id": "service2",
+    "titre": "Nettoyage Copropriétés",
+    "sousTitre": "Entretien complet des espaces communs et de prestige",
+    "icone": "fa-solid fa-building",
+    "image": null,
+    "description": "Propreté constante haut de gamme quel que soit le revêtement. Entretien sols, vitres, ascenseurs, halls d’entrée et boites aux lettres. Intervention discrète et professionnelle.",
+    "points": [
+      "Nettoyage régulier et personnalisé",
+      "Produits écologiques et sans résidus",
+      "Équipe discrète et formée aux normes d’hygiène"
+    ],
+    "cta": "Demander un devis",
+    "disponible": true,
+    "type": "copro"
+  },
+  {
+    "id": "service-fin-chantier",
+    "titre": "Nettoyage Fin de Chantier",
+    "sousTitre": "Remise à neuf après travaux & rénovations",
+    "icone": null,
+    "image": "public/assets/icones/chantier.webp",
+    "description": "Remise à neuf complète après travaux : dépoussiérage profond, lavage des surfaces, vitrages, sols, résidus de peinture, traces de colle et déchets.",
+    "points": [
+      "Évacuation poussières & résidus post-travaux",
+      "Nettoyage fin & désinfection complète",
+      "Vitres, sols, sanitaires & finitions haut de gamme"
+    ],
+    "cta": "Demander un devis",
+    "disponible": true,
+    "type": "chantier"
+  },
+  {
+    "id": "service3",
+    "titre": "Nettoyage de Vitres",
+    "sousTitre": "Transparence, brillance et finition sans trace",
+    "icone": null,
+    "image": "public/assets/images/vitre2.webp",
+    "description": "Nettoyage professionnel des vitres, baies vitrées et vitrines. Résultat sans trace, lumineux et parfaitement clair, adapté maisons et commerces.",
+    "points": [
+      "Nettoyage intérieur et extérieur des vitres"
+    ],
+    "cta": "Demander un devis",
+    "disponible": true,
+    "type": "vitres"
+  },
+  {
+    "id": "service4",
+    "titre": "Nettoyage de Locaux",
+    "sousTitre": "Bureaux, commerces, hôtels & espaces professionnels",
+    "icone": "fa-solid fa-city",
+    "image": null,
+    "description": "Nettoyage haut de gamme pour tous espaces professionnels : halls, bureaux, commerces, hôtels. Protocoles stricts et finitions premium.",
+    "points": [
+      "Entretien complet des sols & vitrages",
+      "Désinfection haute précision",
+      "Interventions discrètes et planifiées"
+    ],
+    "cta": "Demander un devis",
+    "disponible": true,
+    "type": "locaux"
+  },
+  {
+    "id": "service5",
+    "titre": "Nettoyage Véhicules & Utilitaires",
+    "sousTitre": "Soins extérieurs et intérieurs professionnels",
+    "icone": null,
+    "image": "public/assets/images/jante.webp",
+    "description": "Bientôt disponible chez GL'CLEAN.",
+    "points": [],
+    "cta": null,
+    "disponible": true,
+    "type": "vehicules"
+  },
+  {
+    "id": "service6",
+    "titre": "Nettoyage de Bateaux & Yachts",
+    "sousTitre": "Entretien nautique haut de gamme intérieur / extérieur",
+    "icone": null,
+    "image": "public/assets/icones/yacht.webp",
+    "description": "Bientôt disponible chez GL'CLEAN.",
+    "points": [],
+    "cta": null,
+    "disponible": true,
+    "type": "nautique"
+  }
+]
