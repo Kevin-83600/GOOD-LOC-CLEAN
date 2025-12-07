@@ -344,7 +344,7 @@ document.addEventListener("DOMContentLoaded", () => {
         // ----------------------------------------------------------------------
         // 4. Appel API — Envoi sécurisé au serveur
         // ----------------------------------------------------------------------
-        const res = await fetch("/api/avis.php", {
+        const res = await fetch("/api/avis", {
           method: "POST",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify(payload),
@@ -404,7 +404,7 @@ document.addEventListener("DOMContentLoaded", () => {
   // ============================================================================
   async function afficherAvis() {
     try {
-      const res = await fetch("/api/avis.php");
+      const res = await fetch("/api/avis");
       const avis = await res.json();
 
       const track = document.getElementById("avis-valides");

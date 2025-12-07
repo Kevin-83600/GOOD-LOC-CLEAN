@@ -25,8 +25,7 @@
   <title>Admin — GoodLoc’Clean</title>
 
   <!-- Feuille de style dédiée à l'admin (mise en forme globale) -->
-  <link rel="stylesheet" href="admin.css" />
-  <link rel="stylesheet" href="/public/css/style-admin.css" />
+  <link rel="stylesheet" href="../css/style-admin.css" />
 
   <!-- Font Awesome (CDN) pour les icônes dans le tableau + modale -->
   <!-- Utilisé pour : œil, crayon, poubelle, fermeture, etc. -->
@@ -36,56 +35,81 @@
 </head>
 
 <body>
-  <!--
+
+  <!-- ============================
+     FORMULAIRE LOGIN ADMIN
+     (intégré dans admin.html)
+=============================== -->
+  <div id="admin-login-wrapper" style="display:none;">
+    <div class="admin-box">
+      <div class="container img">
+        <img src="/assets/images/logo.webp" alt="Logo Good Loc Clean" width="400" height="auto" />
+      </div>
+
+      <h2 class="mb-3">Accès Administrateur</h2>
+
+      <input type="password" id="admin-password" placeholder="Mot de passe admin" />
+
+      <button id="login-btn">Connexion</button>
+
+      <div id="error-msg" style="display:none;color:#ff4d4d;margin-top:10px;">
+        Mot de passe incorrect
+      </div>
+    </div>
+  </div>
+
+<div id="admin-content" style="display:none;">
+
+    <!--
     ===================================================
     HEADER ADMIN
     - Titre du panneau administrateur
     - Bouton de déconnexion (géré en JS)
     ===================================================
     -->
-  <!-- ======================== -->
-  <!-- ========= NAVBAR ======= -->
-  <!-- ======================== -->
-  <header role="banner">
-    <nav
-      class="navbar navbar-expand-lg navbar-dark bg-black border-bottom border-1 border-warning-subtle fixed-top w-100"
-      aria-label="Navigation principale">
-      <div class="container-fluid">
-        <!-- Logo : ajouter width/height pour réserver l’espace et réduire le CLS -->
-        <a class="navbar-brand d-flex align-items-center gap-2" href="#hero">
-          <img src="public/assets/images/logo.webp" width="150" height="150" class="logo-navbar" alt="GoodLoc’Clean"
-            loading="eager" fetchpriority="high" decoding="async" />
-        </a>
+    <!-- ======================== -->
+    <!-- ========= NAVBAR ======= -->
+    <!-- ======================== -->
+    <header role="banner">
+      <nav
+        class="navbar navbar-expand-lg navbar-dark bg-black border-bottom border-1 border-warning-subtle fixed-top w-100"
+        aria-label="Navigation principale">
+        <div class="container-fluid">
+          <!-- Logo : ajouter width/height pour réserver l’espace et réduire le CLS -->
+          <a class="navbar-brand d-flex align-items-center gap-2" href="#hero">
+            <img src="/assets/images/logo.webp" width="150" height="150" class="logo-navbar" alt="GoodLoc’Clean"
+              loading="eager" fetchpriority="high" decoding="async" />
+          </a>
 
-        <!-- Bouton burger -->
-        <button class="navbar-toggler custom-toggler" type="button" data-bs-toggle="collapse"
-          data-bs-target="#nav-principal" aria-controls="nav-principal" aria-expanded="false"
-          aria-label="Ouvrir le menu">
-          <span class="toggler-line top"></span>
-          <span class="toggler-line middle"></span>
-          <span class="toggler-line bottom"></span>
-        </button>
+          <!-- Bouton burger -->
+          <button class="navbar-toggler custom-toggler" type="button" data-bs-toggle="collapse"
+            data-bs-target="#nav-principal" aria-controls="nav-principal" aria-expanded="false"
+            aria-label="Ouvrir le menu">
+            <span class="toggler-line top"></span>
+            <span class="toggler-line middle"></span>
+            <span class="toggler-line bottom"></span>
+          </button>
 
-        <!-- Liens -->
-        <div id="nav-principal" class="collapse navbar-collapse">
-          <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-2">
-            <li class="nav-item">
-              <a class="nav-link active" href="index.html" aria-current="page">Retour Accueil</a>
-          </ul>
+          <!-- Liens -->
+          <div id="nav-principal" class="collapse navbar-collapse">
+            <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-2">
+              <li class="nav-item">
+                <a class="nav-link active" href="../index.html" aria-current="page">Retour Accueil</a>
+            </ul>
+          </div>
         </div>
-      </div>
-    </nav>
-  </header>
+      </nav>
+    </header>
 
-  <!--
+    <!--
     ===================================================
     SECTION 1 : LISTE DES PRESTATIONS
     - Tableau + aperçu visuel
     - Le contenu (tbody + slider) est injecté par admin.js
     ===================================================
     -->
-  <section id="admin-prestations">
-    <!--
+    <section id="admin-prestations">
+      <!--
         Tableau principal des prestations
         - Le <tbody> est rempli dynamiquement par admin.js
         - Chaque ligne contiendra :
@@ -95,141 +119,143 @@
           * Aperçu icône/image
           * Actions : Afficher/Masquer, Modifier, Supprimer
       -->
-    <table id="prestations-table">
-      <h1 class="h1">Panneau Administrateur <span>GoodLoc’Clean</h1>
-      <thead>
-        <tr>
-          <!-- Titre principal de la carte -->
-          <th>Nom</th>
+      <table id="prestations-table">
+        <h1 class="h1">Panneau Administrateur <span>GoodLoc’Clean</h1>
+        <thead>
+          <tr>
+            <!-- Titre principal de la carte -->
+            <th>Nom</th>
 
-          <!-- Sous-titre court (phrase d’accroche) -->
-          <th>Sous-titre</th>
+            <!-- Sous-titre court (phrase d’accroche) -->
+            <th>Sous-titre</th>
 
-          <!-- Statut d’affichage sur le site public (booléen) -->
-          <th>Visible</th>
+            <!-- Statut d’affichage sur le site public (booléen) -->
+            <th>Visible</th>
 
-          <!-- Aperçu : icône Font Awesome ou petite image -->
-          <th>Icône / Image</th>
+            <!-- Aperçu : icône Font Awesome ou petite image -->
+            <th>Icône / Image</th>
 
-          <!-- Boutons d’actions (Afficher/Masquer, Modifier, Supprimer) -->
-          <th>Actions</th>
-        </tr>
-      </thead>
+            <!-- Boutons d’actions (Afficher/Masquer, Modifier, Supprimer) -->
+            <th>Actions</th>
+          </tr>
+        </thead>
 
-      <!-- Le contenu est injecté en JS par admin.js -->
-      <tbody></tbody>
-    </table>
-  </section>
+        <!-- Le contenu est injecté en JS par admin.js -->
+        <tbody></tbody>
+      </table>
+    </section>
 
-  <section id="admin-avis" class="mt-5 p-4 bg-white rounded-4 border">
-    <h2 class="mb-4" style="color:#000000;">Avis clients en attente</h2>
+    <section id="admin-avis" class="mt-5 p-4 bg-white rounded-4 border">
+      <h2 class="mb-4" style="color:#000000;">Avis clients en attente</h2>
 
-    <table class="table table-bordered table-striped" id="avis-table">
-      <thead>
-        <tr>
-          <th>Nom</th>
-          <th>Avis</th>
-          <th>Date</th>
-          <th>Note</th>
-          <th>Statut</th>
-          <th>Actions</th>
-        </tr>
-      </thead>
+      <table class="table table-bordered table-striped" id="avis-table">
+        <thead>
+          <tr>
+            <th>Nom</th>
+            <th>Avis</th>
+            <th>Date</th>
+            <th>Note</th>
+            <th>Statut</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
 
-      <tbody></tbody>
-    </table>
-  </section>
-  <div id="edit-prestation-modal" class="modal" aria-hidden="true" role="dialog"
-    aria-labelledby="edit-prestation-title">
-    <!--
+        <tbody></tbody>
+      </table>
+    </section>
+    <div id="edit-prestation-modal" class="modal" aria-hidden="true" role="dialog"
+      aria-labelledby="edit-prestation-title">
+      <!--
         Overlay de fond
         - Permet de griser le fond et de capter le clic de fermeture
       -->
-    <div class="modal-backdrop" data-close-modal="true"></div>
+      <div class="modal-backdrop" data-close-modal="true"></div>
 
-    <!--
+      <!--
         Contenu principal de la modale
         - Le style (position, couleurs, etc.) est géré dans admin.css
       -->
-    <div class="modal-content">
-      <!-- En-tête de la modale -->
-      <header class="modal-header">
-        <h2 id="edit-prestation-title">Modifier la prestation</h2>
+      <div class="modal-content">
+        <!-- En-tête de la modale -->
+        <header class="modal-header">
+          <h2 id="edit-prestation-title">Modifier la prestation</h2>
 
-        <!-- Bouton pour fermer la modale -->
-        <button type="button" class="modal-close-btn" id="edit-prestation-close"
-          aria-label="Fermer la fenêtre de modification" data-close-modal="true">
-          <i class="fa-solid fa-xmark" aria-hidden="true"></i>
-        </button>
-      </header>
+          <!-- Bouton pour fermer la modale -->
+          <button type="button" class="modal-close-btn" id="edit-prestation-close"
+            aria-label="Fermer la fenêtre de modification" data-close-modal="true">
+            <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+          </button>
+        </header>
 
-      <!--
+        <!--
           Formulaire d’édition
           - admin.js écoutera le submit de #edit-prestation-form
           - Les valeurs seront envoyées à l’API pour mettre à jour prestations.json
         -->
-      <form id="edit-prestation-form">
-        <!--
+        <form id="edit-prestation-form">
+          <!--
             Champ caché pour stocker l’ID de la prestation
             - Permet à admin.js de savoir quel objet modifier dans le JSON
           -->
-        <input type="hidden" id="edit-id" name="id" />
+          <input type="hidden" id="edit-id" name="id" />
 
-        <!-- Nom / Titre principal de la carte -->
-        <div class="form-group">
-          <label for="edit-nom">Nom de la prestation :</label>
-          <input type="text" id="edit-nom" name="nom" required autocomplete="off" />
-        </div>
+          <!-- Nom / Titre principal de la carte -->
+          <div class="form-group">
+            <label for="edit-nom">Nom de la prestation :</label>
+            <input type="text" id="edit-nom" name="nom" required autocomplete="off" />
+          </div>
 
-        <!-- Sous-titre court (phrase d’accroche) -->
-        <div class="form-group">
-          <label for="edit-sous-titre">Sous-titre :</label>
-          <input type="text" id="edit-sous-titre" name="sousTitre" required autocomplete="off" />
-        </div>
+          <!-- Sous-titre court (phrase d’accroche) -->
+          <div class="form-group">
+            <label for="edit-sous-titre">Sous-titre :</label>
+            <input type="text" id="edit-sous-titre" name="sousTitre" required autocomplete="off" />
+          </div>
 
-        <!-- Description détaillée (paragraphe de la carte) -->
-        <div class="form-group">
-          <label for="edit-description">Description :</label>
-          <textarea id="edit-description" name="description" rows="4"></textarea>
-        </div>
+          <!-- Description détaillée (paragraphe de la carte) -->
+          <div class="form-group">
+            <label for="edit-description">Description :</label>
+            <textarea id="edit-description" name="description" rows="4"></textarea>
+          </div>
 
-        <!-- Points / liste détaillée (un point par ligne) -->
-        <div class="form-group">
-          <label for="edit-points">Points (un élément par ligne) :</label>
-          <textarea id="edit-points" name="points" rows="4"></textarea>
-        </div>
+          <!-- Points / liste détaillée (un point par ligne) -->
+          <div class="form-group">
+            <label for="edit-points">Points (un élément par ligne) :</label>
+            <textarea id="edit-points" name="points" rows="4"></textarea>
+          </div>
 
-        <!-- Statut de visibilité sur le site public -->
-        <div class="form-group form-group-inline">
-          <label for="edit-visible">Afficher sur le site :</label>
-          <input type="checkbox" id="edit-visible" name="visible" />
-        </div>
+          <!-- Statut de visibilité sur le site public -->
+          <div class="form-group form-group-inline">
+            <label for="edit-visible">Afficher sur le site :</label>
+            <input type="checkbox" id="edit-visible" name="visible" />
+          </div>
 
-        <!-- Boutons d’action de la modale -->
-        <footer class="modal-footer">
-          <!-- Bouton d’annulation (fermeture sans sauvegarde) -->
-          <button type="button" id="edit-cancel-btn" class="btn-secondary" data-close-modal="true">
-            <i class="fa-solid fa-circle-xmark" aria-hidden="true"></i>
-            <span>Annuler</span>
-          </button>
+          <!-- Boutons d’action de la modale -->
+          <footer class="modal-footer">
+            <!-- Bouton d’annulation (fermeture sans sauvegarde) -->
+            <button type="button" id="edit-cancel-btn" class="btn-secondary" data-close-modal="true">
+              <i class="fa-solid fa-circle-xmark" aria-hidden="true"></i>
+              <span>Annuler</span>
+            </button>
 
-          <!-- Bouton de sauvegarde (submit du formulaire) -->
-          <button type="submit" class="btn-primary">
-            <i class="fa-solid fa-floppy-disk" aria-hidden="true"></i>
-            <span>Enregistrer</span>
-          </button>
-        </footer>
-      </form>
+            <!-- Bouton de sauvegarde (submit du formulaire) -->
+            <button type="submit" class="btn-primary">
+              <i class="fa-solid fa-floppy-disk" aria-hidden="true"></i>
+              <span>Enregistrer</span>
+            </button>
+          </footer>
+        </form>
+      </div>
     </div>
+    <!-- Fin de la modale d’édition -->
   </div>
-  <!-- Fin de la modale d’édition -->
 
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
     integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz"
     crossorigin="anonymous"></script>
 
   <!-- Fichier JavaScript dédié à l’admin (logique dynamique) -->
-  <script src="/public/js/admin.js" defer></script>
+  <script src="js/admin.js" defer></script>
+  <script src="/js/admin-login.js" defer></script>
 </body>
 
 </html>

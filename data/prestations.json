@@ -36,7 +36,7 @@
     "titre": "Nettoyage Fin de Chantier",
     "sousTitre": "Remise à neuf après travaux & rénovations",
     "icone": null,
-    "image": "public/assets/icones/chantier.webp",
+    "image": "/assets/icones/chantier.webp",
     "description": "Remise à neuf complète après travaux : dépoussiérage profond, lavage des surfaces, vitrages, sols, résidus de peinture, traces de colle et déchets.",
     "points": [
       "Évacuation poussières & résidus post-travaux",
@@ -52,7 +52,7 @@
     "titre": "Nettoyage de Vitres",
     "sousTitre": "Transparence, brillance et finition sans trace",
     "icone": null,
-    "image": "public/assets/images/vitre2.webp",
+    "image": "/assets/images/vitre2.webp",
     "description": "Nettoyage professionnel des vitres, baies vitrées et vitrines. Résultat sans trace, lumineux et parfaitement clair, adapté maisons et commerces.",
     "points": [
       "Nettoyage intérieur et extérieur des vitres"
@@ -82,7 +82,7 @@
     "titre": "Nettoyage Véhicules & Utilitaires",
     "sousTitre": "Soins extérieurs et intérieurs professionnels",
     "icone": null,
-    "image": "public/assets/images/jante.webp",
+    "image": "/assets/images/jante.webp",
     "description": "Bientôt disponible chez GL'CLEAN.",
     "points": [],
     "cta": null,
@@ -94,7 +94,7 @@
     "titre": "Nettoyage de Bateaux & Yachts",
     "sousTitre": "Entretien nautique haut de gamme intérieur / extérieur",
     "icone": null,
-    "image": "public/assets/icones/yacht.webp",
+    "image": "/assets/icones/yacht.webp",
     "description": "Bientôt disponible chez GL'CLEAN.",
     "points": [],
     "cta": null,

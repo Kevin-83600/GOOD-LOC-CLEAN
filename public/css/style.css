@@ -612,6 +612,10 @@ hr.separateur {
   gap: 0;
 }
 
+/* ==========================================================================
+   AVIS CLIENTS — CARROUSEL MARQUEE PREMIUM (LOOP SANS SAUT)
+   ========================================================================== */
+
 /* SECTION */
 .avis-section {
   border-top: 1px solid rgba(255, 255, 255, 0.06);
@@ -629,10 +633,6 @@ hr.separateur {
   color: #272727b3;
   font-size: 2rem;
 }
-
-/* ==========================================================================
-   AVIS CLIENTS — CARROUSEL MARQUEE PREMIUM (LOOP SANS SAUT)
-   ========================================================================== */
 
 /* Conteneur principal — masque le débordement */
 .avis-marquee {

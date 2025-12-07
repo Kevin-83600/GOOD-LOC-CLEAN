@@ -34,7 +34,7 @@
   <meta property="og:description" content="Services de nettoyage haut de gamme pour maisons, bureaux et commerces." />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://www.goodloc-clean.example/" />
-  <meta property="og:image" content="public/assets/images/og-cover.webp" />
+  <meta property="og:image" content="/assets/images/og-cover.webp" />
 
   <!-- Couleur du thème (barres d’adresse mobile) -->
   <meta name="theme-color" content="#0c0c0c" />
@@ -44,7 +44,7 @@
   <link rel="dns-prefetch" href="https://cdn.jsdelivr.net" />
 
   <!-- Pré-chargement de la vidéo de hero (optimise le LCP vidéo locale) -->
-  <link rel="preload" as="video" href="public/assets/videos/house.mp4" type="video/mp4" />
+  <link rel="preload" as="video" href="/assets/videos/house.mp4" type="video/mp4" />
 
   <!-- Bootstrap 5.3 (CSS uniquement, JS en pied de page) -->
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" />
@@ -56,11 +56,12 @@
 
   <!-- Feuille de style personnalisée (gère les couleurs, contrastes, animations) -->
   <!-- Conseillé : définir les variables CSS (noir/or), tailles, focus visible, etc. -->
-  <link rel="stylesheet" href="public/css/style.css" />
+<link rel="stylesheet" href="/css/style.css">
+
 
   <!-- Favicon / PWA (optionnel) -->
-  <link rel="icon" href="public/assets/images/favicon.webp" />
-  <link rel="apple-touch-icon" href="public/assets/images/apple-touch-icon.png" />
+  <link rel="icon" href="/assets/images/favicon.webp" />
+  <link rel="apple-touch-icon" href="/assets/images/apple-touch-icon.png" />
 
   <!-- Données structurées JSON-LD (Organisation + Services) -->
   <script type="application/ld+json">
@@ -69,7 +70,7 @@
         "@type": "Organization",
         "name": "GoodLoc’Clean",
         "url": "https://www.goodloc-clean.example/",
-        "logo": "https://www.goodloc-clean.example/public/assets/images/logo.webp",
+        "logo": "https://www.goodloc-clean.example/assets/images/logo.webp",
         "sameAs": [
           "https://www.instagram.com/goodlocclean",
           "https://www.facebook.com/goodlocclean"
@@ -96,7 +97,7 @@
       <div class="container-fluid">
         <!-- Logo : ajouter width/height pour réserver l’espace et réduire le CLS -->
         <a class="navbar-brand d-flex align-items-center gap-2" href="#hero">
-          <img src="public/assets/images/logo.webp" width="150" height="150" class="logo-navbar" alt="GoodLoc’Clean"
+          <img src="/assets/images/logo.webp" width="150" height="150" class="logo-navbar" alt="GoodLoc’Clean"
             loading="eager" fetchpriority="high" decoding="async" />
         </a>
 
@@ -148,7 +149,7 @@
       <!-- Vidéo décorative : aria-hidden + title vide, poster pour LCP si nécessaire -->
       <video class="position-absolute top-0 start-0 w-100 h-100 object-fit-cover" autoplay loop muted playsinline
         aria-hidden="true" tabindex="-1">
-        <source src="public/assets/videos/video-header.mp4" type="video/mp4" />
+        <source src="/assets/videos/video-header.mp4" type="video/mp4" />
         <!-- Piste sous-titres (si vidéo non purement décorative) -->
         <!-- <track kind="captions" src="../assets/captions/house.vtt" srclang="fr" label="Français" default /> -->
       </video>
@@ -211,22 +212,22 @@
             <ul class="list-unstyled mt-4 text-shadow-lg" aria-labelledby="titre-presentation">
               <!-- Icône décorative : aria-hidden pour éviter la redondance -->
               <li class="d-flex align-items-center mb-2">
-                <img src="public/assets/icones/bulle.webp" width="10" height="10" class="me-2" alt="" aria-hidden="true"
+                <img src="/assets/icones/bulle.webp" width="10" height="10" class="me-2" alt="" aria-hidden="true"
                   loading="lazy" decoding="async" />
                 Produits premium certifiés
               </li>
               <li class="d-flex align-items-center mb-2">
-                <img src="public/assets/icones/bulle.webp" width="10" height="10" class="me-2" alt="" aria-hidden="true"
+                <img src="/assets/icones/bulle.webp" width="10" height="10" class="me-2" alt="" aria-hidden="true"
                   loading="lazy" decoding="async" />
                 Équipements de dernière génération
               </li>
               <li class="d-flex align-items-center mb-2">
-                <img src="public/assets/icones/bulle.webp" width="10" height="10" class="me-2" alt="" aria-hidden="true"
+                <img src="/assets/icones/bulle.webp" width="10" height="10" class="me-2" alt="" aria-hidden="true"
                   loading="lazy" decoding="async" />
                 Service exclusif et personnalisé
               </li>
               <li class="d-flex align-items-center mb-2">
-                <img src="public/assets/icones/bulle.webp" width="10" height="10" class="me-2" alt="" aria-hidden="true"
+                <img src="/assets/icones/bulle.webp" width="10" height="10" class="me-2" alt="" aria-hidden="true"
                   loading="lazy" decoding="async" />
                 Réactif et méthodique
               </li>
@@ -242,21 +243,21 @@
                 <div class="carousel-inner rounded-3">
                   <!-- Image 1 -->
                   <div class="carousel-item active">
-                    <img src="public/assets/images/entretien-sol-maison.jpg" class="d-block w-100 rounded-3"
+                    <img src="/assets/images/entretien-sol-maison.jpg" class="d-block w-100 rounded-3"
                       alt="Technicien GoodLoc’Clean en action" width="1024" height="682" loading="lazy"
                       decoding="async" />
                   </div>
 
                   <!-- Image 2 -->
                   <div class="carousel-item">
-                    <img src="public/assets/images/techniques-nettoyage.jpg" class="d-block w-100 rounded-3"
+                    <img src="/assets/images/techniques-nettoyage.jpg" class="d-block w-100 rounded-3"
                       alt="Équipe GoodLoc’Clean sur site professionnel" width="1024" height="682" loading="lazy"
                       decoding="async" />
                   </div>
 
                   <!-- Image 3 -->
                   <div class="carousel-item">
-                    <img src="public/assets/images/guide-nettoyage-bureaux.jpg" class="d-block w-100 rounded-3"
+                    <img src="/assets/images/guide-nettoyage-bureaux.jpg" class="d-block w-100 rounded-3"
                       alt="Résultat d’un nettoyage haut de gamme" width="1024" height="682" loading="lazy"
                       decoding="async" />
                   </div>
@@ -294,7 +295,7 @@
            ============================ -->
 
     <!-- ============================================================================
-     SECTION SERVICES — VERSION 100% DYNAMIQUE + ADMIN COMPATIBLE
+     SECTION PRESTATIONS — VERSION 100% DYNAMIQUE + ADMIN COMPATIBLE
      ============================================================================
      NOTE :
      - Toutes les cartes sont désormais générées via JavaScript.
@@ -416,7 +417,7 @@
     <div class="container">
 
       <div class="text-center mb-4">
-        <img src="public/assets/images/nettoyage3.webp" alt="Nettoyage professionnel" class="img-fluid"
+        <img src="/assets/images/nettoyage3.webp" alt="Nettoyage professionnel" class="img-fluid"
           style="max-height:250px;">
       </div>
 
@@ -589,7 +590,7 @@
            ============================================================== -->
         <!-- Logo GoodLoc'Clean -->
         <div class="footer-logo-wrapper mb-3">
-          <img src="public/assets/images/logo.webp" alt="Logo GoodLoc'Clean - Sans une trace" class="footer-logo-img"
+          <img src="/assets/images/logo.webp" alt="Logo GoodLoc'Clean - Sans une trace" class="footer-logo-img"
             loading="lazy" decoding="async" />
         </div>
 
@@ -779,7 +780,7 @@
     integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz"
     crossorigin="anonymous"></script>
 
-  <script src="/public/js/script.js"></script>
+  <script src="/js/script.js"></script>
 </body>
 
 </html>

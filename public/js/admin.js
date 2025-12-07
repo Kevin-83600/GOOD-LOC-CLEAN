@@ -8,6 +8,62 @@
      • Modale d’édition
 ============================================================================ */
 
+document.addEventListener("DOMContentLoaded", async () => {
+  // Vérifie si la session admin existe
+  const res = await fetch("/api/admin/check", {
+    credentials: "include",
+  });
+
+  const data = await res.json();
+
+  const loginWrapper = document.getElementById("admin-login-wrapper");
+  const adminContent = document.getElementById("admin-content");
+
+  if (data.authenticated) {
+    // Déjà connecté → on affiche l'admin
+    loginWrapper.style.display = "none";
+    adminContent.style.display = "block";
+  } else {
+    // Pas connecté → on affiche le login
+    loginWrapper.style.display = "flex";
+    adminContent.style.display = "none";
+  }
+
+  // Gestion du bouton Connexion
+  const loginBtn = document.getElementById("login-btn");
+  if (loginBtn) {
+    loginBtn.addEventListener("click", async () => {
+      const password = document.getElementById("admin-password").value;
+
+      const result = await fetch("/api/admin/login", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        credentials: "include",
+        body: JSON.stringify({ password }),
+      });
+
+      const text = await result.text();
+
+      let json;
+      try {
+        json = JSON.parse(text);
+      } catch {
+        document.getElementById("error-msg").style.display = "block";
+        return;
+      }
+
+      if (json.success) {
+        // OK → afficher admin
+        loginWrapper.style.display = "none";
+        adminContent.style.display = "block";
+        location.reload();
+      } else {
+        document.getElementById("error-msg").style.display = "block";
+      }
+    });
+  }
+});
+
 /* ============================================================================
    0) CACHE GLOBAL DES PRESTATIONS
    ---------------------------------------------------------------------------
@@ -25,7 +81,7 @@ function logoutAdmin() {
   fetch("/api/admin/logout", { method: "POST" })
     .then(() => {
       // On renvoie toujours sur la page de login admin
-      window.location.href = "/admin-login";
+      window.location.href = "/admin";
     })
     .catch((err) => {
       console.error("Erreur lors de la déconnexion :", err);
@@ -45,12 +101,6 @@ function logoutAdmin() {
 async function loadPrestations() {
   try {
     const res = await fetch("/api/services");
-
-    // Session expirée → on renvoie vers le login admin
-    if (res.status === 403) {
-      window.location.href = "/admin-login";
-      return;
-    }
 
     // On parse la réponse en JSON
     const services = await res.json();
@@ -83,11 +133,12 @@ function renderIcon(service) {
   }
 
   // 2) Image .webp / .png / .jpg
-  if (service.image) {
-    const imgPath = service.image.startsWith("public/")
-      ? "/" + service.image
-      : service.image;
-    return `<img src="${imgPath}" style="width:40px; height:40px; object-fit:contain;">`;
+  if (typeof service.image === "string" && service.image.trim() !== "") {
+    const cleanPath = service.image
+      .replace(/^public\//, "")
+      .replace(/^\/+/, "");
+    const imgPath = "/" + cleanPath;
+    return `<img src="${imgPath}" style="width:40px;height:40px;object-fit:contain;">`;
   }
 
   // 3) Aucun visuel défini
@@ -117,12 +168,14 @@ function afficherCartesAdmin(services) {
       iconeHTML = `<i class="${iconClass}" style="font-size:55px;color:#d4af37;"></i>`;
     }
     // Image
-    else if (s.image) {
-      const imgPath = s.image.startsWith("public/") ? "/" + s.image : s.image;
+    else if (typeof s.image === "string" && s.image.trim() !== "") {
+      const cleanPath = s.image.replace(/^public\//, "").replace(/^\/+/, "");
+      const imgPath = "/" + cleanPath;
       iconeHTML = `<img src="${imgPath}" 
-                        style="width:70px;height:65px;object-fit:contain" 
-                        alt="">`;
+                   style="width:70px;height:65px;object-fit:contain" 
+                   alt="">`;
     }
+
     // Icône "?" par défaut
     else {
       iconeHTML = `<i class="fa-solid fa-circle-question" 
@@ -242,12 +295,11 @@ function ouvrirModale(service) {
   document.getElementById("edit-nom").value = service.titre || "";
   document.getElementById("edit-sous-titre").value = service.sousTitre || "";
   document.getElementById("edit-description").value = service.description || "";
-
   document.getElementById("edit-points").value = Array.isArray(service.points)
     ? service.points.join("\n")
     : "";
-
-  document.getElementById("edit-visible").checked = !!service.disponible;
+  document.getElementById("edit-visible").checked =
+    !!service.disponible === true;
 
   // Affiche la modale
   document.getElementById("edit-prestation-modal").classList.add("open");

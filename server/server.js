@@ -8,7 +8,13 @@
 // - Static files : HTML, CSS, JS, images, JSON
 // ============================================================================
 
-require("dotenv").config();
+require("dotenv").config({ path: __dirname + "/.env" });
+console.log("PORT direct:", JSON.stringify(process.env.PORT));
+console.log(
+  "ADMIN_PASSWORD direct:",
+  JSON.stringify(process.env.ADMIN_PASSWORD)
+);
+
 const express = require("express");
 const path = require("path");
 const fs = require("fs");
@@ -34,6 +40,12 @@ const SESSION_SECRET = process.env.SESSION_SECRET || "GOODLOCCLEANSECRET";
 // et d’accepter l’option cookie.secure = true
 app.set("trust proxy", 1); // 1 = premier proxy (Cloudflare Tunnel)
 
+app.use((req, res, next) => {
+  res.header("Access-Control-Allow-Origin", req.headers.origin || "*");
+  res.header("Access-Control-Allow-Credentials", "true");
+  next();
+});
+
 // ============================================================================
 // MIDDLEWARES GLOBAUX
 // ============================================================================
@@ -47,9 +59,6 @@ app.use(bodyParser.urlencoded({ extended: true }));
 // Dossier public (CSS, JS front, images…)
 // URL publique : /public/...
 app.use(express.static(path.join(root, "public")));
-
-// Sert les fichiers HTML à la racine (index.html, admin.html, etc.)
-app.use(express.static(root));
 
 // Sert les JSON dans /data pour lecture front simple (si besoin)
 app.use("/data", express.static(path.join(root, "data")));
@@ -121,17 +130,9 @@ app.get("/index.html", (req, res) => {
   res.sendFile(path.join(root, "index.html"));
 });
 
-// PAGE LOGIN ADMIN
-app.get("/admin-login", (req, res) => {
-  res.sendFile(path.join(root, "admin-login.html"));
-});
-
-// PAGE ADMIN (protégée par session admin)
+// PAGE ADMIN (le contrôle d'accès se fait maintenant côté API + JS)
 app.get("/admin", (req, res) => {
-  if (!req.session.admin) {
-    return res.redirect("/admin-login");
-  }
-  res.sendFile(path.join(root, "admin.html"));
+  res.sendFile(path.join(root, "public", "html", "admin.html"));
 });
 
 // ============================================================================
@@ -140,18 +141,19 @@ app.get("/admin", (req, res) => {
 
 // POST /api/admin/login — connexion admin
 app.post("/api/admin/login", (req, res) => {
-  const { username, password } = req.body;
+  console.log("====== LOGIN DEBUG ======");
+  console.log("Password reçu :", JSON.stringify(req.body.password));
+  console.log("Password attendu :", JSON.stringify(process.env.ADMIN_PASSWORD));
+  console.log("==========================");
 
-  const adminUser = process.env.ADMIN_USERNAME;
-  const adminPass = process.env.ADMIN_PASSWORD;
+  const password = (req.body.password || "").trim();
+  const adminPass = (process.env.ADMIN_PASSWORD || "").trim();
 
-  // En prod : ADMIN_USERNAME et ADMIN_PASSWORD doivent être définis dans .env
-  if (username === adminUser && password === adminPass) {
-    req.session.admin = true; // session stockée côté serveur + cookie côté client
+  if (password === adminPass) {
+    req.session.admin = true;
     return res.json({ success: true });
   }
 
-  // Mauvais identifiants
   return res.status(403).json({ success: false });
 });
 
@@ -160,6 +162,12 @@ app.post("/api/admin/logout", (req, res) => {
   req.session.destroy(() => {
     res.json({ success: true });
   });
+});
+
+// GET /api/admin/check — savoir si l'admin est authentifié
+app.get("/api/admin/check", (req, res) => {
+  const isAuthenticated = req.session && req.session.admin === true;
+  res.json({ authenticated: isAuthenticated });
 });
 
 // ============================================================================
